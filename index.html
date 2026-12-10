@@ -126,8 +126,8 @@ legend{font-family:Fredoka,sans-serif;font-weight:600;font-size:19px;margin-bott
 .opts{display:flex;flex-wrap:wrap;gap:8px}
 .opts label{cursor:pointer}
 .opts input{position:absolute;opacity:0}
-.opts span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#fff;border:2px solid #bfe9dc;font-weight:700;transition:background .15s,border-color .15s}
-.opts label:hover span{border-color:var(--mint)}
+.opts label>span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#fff;border:2px solid #bfe9dc;font-weight:700;transition:background .15s,border-color .15s}
+.opts label:hover>span{border-color:var(--mint)}
 .opts input:checked+span{background:var(--pinkd);color:#fff;border-color:var(--pinkd)}
 .opts input:checked+span .tp{color:#fff}
 .tp{margin-left:8px;font-weight:800;color:var(--pinkd)}
@@ -156,7 +156,7 @@ footer p{margin:4px 0}
 .ct svg{width:22px;height:22px;flex:none;color:var(--pinkd)}
 .ct a{text-decoration-thickness:2px;text-underline-offset:3px}
 @media(max-width:860px){.hero .wrap,.bgrid{grid-template-columns:minmax(0,1fr)}.summary{position:static}.car{max-width:400px}.car .prev{left:8px}.car .next{right:8px}}
-@media(max-width:600px){nav a.l{display:none}.opts label{flex:1 1 auto}.opts span{width:100%;justify-content:center;text-align:center;padding-block:8px}}
+@media(max-width:600px){nav a.l{display:none}.opts label{flex:1 1 auto}.opts label>span{width:100%;justify-content:center;text-align:center;padding-block:8px}}
 </style>
 </head>
 <body>
@@ -279,7 +279,7 @@ const opt=(name,i,label,checked)=>`<label><input type="radio" name="${name}" val
 const fs=(t,body,hint)=>`<fieldset><legend>${t}</legend>${hint?`<p class="hint">${hint}</p>`:''}<div class="opts">${body}</div></fieldset>`;
 form.innerHTML=
  fs('1. Massa',massas.map(([n,p],i)=>opt('massa',i,`${n} · ${brl(p)}/kg`,i===0)).join(''))+
- fs('2. Tamanho',tamanhos.map(([k,s],i)=>opt('tam',i,`<span class="tl"><b>${kgTxt(k)}</b> · ${s}<small class="tp" data-k="${k}"></small></span>`,i===0)).join(''))+
+ fs('2. Tamanho',tamanhos.map(([k,s],i)=>opt('tam',i,`<b>${kgTxt(k)}</b>&nbsp;· ${s}<small class="tp" data-k="${k}"></small>`,i===0)).join(''))+
  fs('3. Recheio',recheios.map(([n,f],i)=>opt('rec',i,n+(f?' *':''),i===0)).join(''),'* Recheios com fruta têm acréscimo no valor. Consultar disponibilidade das frutas.')+
  fs('4. Topper',toppers.map(([n,p],i)=>opt('top',i,n+(p?` · +${brl(p)}`:''),i===0)).join(''),'Enfeite personalizado que vai em cima do bolo, feito de acordo com o modelo escolhido.');
 const total=$('total'),resumo=$('resumo'),obs=$('obs'),ok=$('ok');
