@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delícias da Paty — Bolos, Docinhos e Salgados</title>
+<meta name="claude:search" content="Site de confeitaria com bolos por quilo, tabela de tamanhos, recheios, topper, montador de bolo com preço estimado e envio do pedido pelo WhatsApp, docinhos e salgados por cento. Visual claro e vibrante em rosa, menta, amarelo e lilás, com bolo ilustrado em camadas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: alegre, leve, convidativo — festa de aniversário, não padaria escura.
+   COLOUR and TYPE: fundo creme claro; rosa vivo como cor principal; menta, amarelo e lilás como acentos de seção; Fredoka + Nunito.
+   LAYOUT: faixas claras alternando tons pastel; cartões brancos com sombra suave e faixa colorida no topo. */
+:root{color-scheme:light;
+--bg:#fffaf5;--card:#fff;--ink:#3a2340;--soft:#76607a;
+--pink:#ff4f8b;--pinkd:#d92a68;--pinks:#ffe4ee;
+--mint:#20b894;--mintd:#11624f;--mints:#dcf7ef;
+--sun:#ffc23d;--sund:#7a5200;--suns:#fff3d1;
+--lilac:#9b6bff;--lilacd:#5b34c9;--lilacs:#f0e8ff;
+--line:#f1dde6;--shadow:0 14px 34px -16px rgba(217,42,104,.35)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+a{color:inherit}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,6vw,64px);font-weight:700}h1 em{font-style:normal;color:var(--pinkd)}
+h2{font-size:clamp(32px,4.2vw,46px);margin-bottom:10px}h3{font-size:21px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,5.5vw,88px) max(5vw,16px)}
+.lead{font-size:17px;color:var(--soft);max-width:62ch;margin:0 0 26px}
+.note{font-size:13px;color:var(--soft)}
+.kicker{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--pinkd);background:var(--pinks);padding:4px 12px;border-radius:999px;margin-bottom:12px}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(255,250,245,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:10px max(5vw,16px)}
+.logo{font-family:Fredoka,sans-serif;font-weight:700;font-size:27px;text-decoration:none;margin-right:auto}
+.logo span{color:var(--pink)}
+nav a.l{text-decoration:none;font-weight:700;padding:10px 2px;min-height:44px;display:inline-flex;align-items:center}
+nav a.l:hover{color:var(--pinkd)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:0;
+ background:var(--pinkd);color:#fff;font:800 16px Nunito,sans-serif;text-decoration:none;cursor:pointer;
+ box-shadow:0 8px 20px -8px rgba(217,42,104,.7);transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.wa{background:#178a4a;box-shadow:0 8px 20px -8px rgba(23,138,74,.7)}
+.btn.mini{min-height:38px;padding:0 14px;font-size:14px}
+.btn svg{width:20px;height:20px;flex:none}
+:focus-visible{outline:3px solid var(--lilac);outline-offset:3px}
+/* hero */
+.hero{background:radial-gradient(circle at 88% 18%,var(--suns) 0 16%,transparent 38%),radial-gradient(circle at 6% 92%,var(--mints) 0 14%,transparent 36%),linear-gradient(135deg,#ffe4ee,#fff1e8)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
+.hero p{font-size:18px;max-width:44ch;margin:18px 0 26px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;font-weight:800;font-size:15px}
+.facts span{display:flex;gap:8px;align-items:center;background:#fff;border-radius:999px;padding:6px 14px;box-shadow:0 4px 14px -8px rgba(58,35,64,.3)}
+.facts i{width:10px;height:10px;border-radius:50%;background:var(--pink)}
+.facts span:nth-child(2) i{background:var(--mint)}.facts span:nth-child(3) i{background:var(--sun)}
+.cake{width:100%;max-height:520px;display:block}
+.cake .top{animation:bob 4s ease-in-out infinite;transform-origin:center}
+@keyframes bob{50%{transform:translateY(-6px)}}
+/* cardápio */
+.box{background:var(--card);border-radius:24px;padding:24px;box-shadow:var(--shadow);border-top:6px solid var(--pink)}
+.box h3{margin-bottom:12px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:20px;align-items:start}
+.cols>.box:nth-child(3n+2){border-top-color:var(--mint)}.cols>.box:nth-child(3n){border-top-color:var(--sun)}
+.massas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.massa{background:var(--suns);border-radius:24px;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.massa:nth-child(2){background:var(--pinks)}
+.massa b{font-size:20px}.massa .pr{font-family:Fredoka,sans-serif;font-weight:700;font-size:34px;color:var(--pinkd);white-space:nowrap}
+.massa small{font-size:14px;color:var(--soft);font-weight:800}
+.plist{list-style:none;margin:0;padding:0}
+.plist li{display:flex;align-items:baseline;gap:10px;padding:8px 0;break-inside:avoid}
+.plist .nm{font-weight:700}
+.plist .dots{flex:1;min-width:16px;border-bottom:2px dotted #eccbd8;transform:translateY(-5px)}
+.plist .pr{font-weight:800;white-space:nowrap;color:var(--pinkd)}
+.plist .un{font-size:13px;font-weight:700;color:var(--soft);white-space:nowrap;width:5.6em;text-align:right}
+.two{columns:2 320px;column-gap:44px}
+.ghead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.tag{font-size:13px;font-weight:800;background:var(--pinks);color:var(--pinkd);border-radius:999px;padding:3px 12px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 14px;padding:0}
+.chips li{background:var(--mints);color:var(--mintd);border-radius:999px;padding:6px 14px;font-weight:700}
+.chips li.fr{background:var(--suns);color:var(--sund)}
+.chips li.fr::after{content:" *";color:var(--pinkd)}
+.docs{background:var(--lilacs)}
+/* docinhos e salgados interativos */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.fchip{min-height:42px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink);font:800 15px Nunito,sans-serif;cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.fchip:hover{transform:translateY(-2px)}
+.fchip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.fchip small{opacity:.7;font-weight:700;margin-left:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.card{position:relative;background:#fff;border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow);border:3px solid transparent;
+ transition:transform .25s,box-shadow .25s,border-color .25s;animation:pop .4s backwards}
+.card:hover{transform:translateY(-5px) rotate(-.6deg);box-shadow:0 22px 40px -18px rgba(217,42,104,.45)}
+.card.on{border-color:var(--pink)}
+.card .ic{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:30px;background:var(--pinks);transition:transform .3s}
+.card:nth-child(4n+2) .ic{background:var(--mints)}.card:nth-child(4n+3) .ic{background:var(--suns)}.card:nth-child(4n) .ic{background:var(--lilacs)}
+.card:hover .ic{transform:rotate(-8deg) scale(1.08)}
+.card.bump .ic{animation:wig .45s}
+.card h3{font-size:18px;flex:1}
+.card .pr{font-family:Fredoka,sans-serif;font-weight:700;font-size:23px;color:var(--pinkd)}.card .un{font-size:13px;color:var(--soft);font-weight:800}
+.card .cat{position:absolute;top:16px;right:16px;font-size:12px;font-weight:800;color:var(--soft);background:var(--bg);border-radius:999px;padding:2px 10px}
+.qty{display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--bg);border-radius:999px;padding:4px}
+.qty button{width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:var(--pinkd);font:700 24px/1 Fredoka,sans-serif;cursor:pointer;box-shadow:0 3px 10px -5px rgba(58,35,64,.4);transition:transform .12s}
+.qty button:active{transform:scale(.9)}
+.qty button.add{background:var(--pinkd);color:#fff}
+.qty button:disabled{opacity:.35;cursor:default}
+.qty output{font-weight:800;font-size:15px;text-align:center}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.95)}}
+@keyframes wig{30%{transform:rotate(-14deg) scale(1.15)}60%{transform:rotate(10deg) scale(1.1)}}
+.cart{position:fixed;left:50%;bottom:14px;z-index:20;width:min(720px,calc(100% - 20px));transform:translate(-50%,160%);
+ background:var(--ink);color:#fff;border-radius:24px;padding:12px 12px 12px 22px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+ box-shadow:0 22px 44px -14px rgba(58,35,64,.6);transition:transform .45s cubic-bezier(.2,1.3,.4,1)}
+.cart.show{transform:translate(-50%,0)}
+.cart .sum{margin-right:auto;display:flex;flex-direction:column;line-height:1.2}
+.cart .sum span{font-size:14px;opacity:.8;font-weight:700}
+.card .meio{font-size:13px;font-weight:700;color:var(--mintd)}
+.topbar{background:var(--pinkd);color:#fff;text-align:center;font-weight:800;font-size:14px;padding:8px max(5vw,16px)}
+.aviso{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px dashed var(--pink);border-radius:18px;padding:14px 18px;margin:0 0 24px;max-width:760px}
+.aviso .i{font-size:24px;line-height:1}
+.aviso p{margin:0}
+.facts span.enc{background:var(--pinkd);color:#fff}.facts span.enc i{background:#fff}
+.cart .sum b{font-family:Fredoka,sans-serif;font-size:24px;color:var(--sun)}
+.cart .btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.cart ul{flex-basis:100%;list-style:none;margin:0 0 6px;padding:4px 0 10px;border-bottom:1px solid rgba(255,255,255,.2);max-height:40vh;overflow:auto;font-size:15px}
+.cart li{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+body.has-cart footer{padding-bottom:130px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+/* builder */
+.builder{background:var(--mints)}
+.bgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
+fieldset{border:0;margin:0 0 20px;padding:0}
+legend{font-family:Fredoka,sans-serif;font-weight:600;font-size:19px;margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{cursor:pointer}
+.opts input{position:absolute;opacity:0}
+.opts span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#fff;border:2px solid #bfe9dc;font-weight:700;transition:background .15s,border-color .15s}
+.opts label:hover span{border-color:var(--mint)}
+.opts input:checked+span{background:var(--pinkd);color:#fff;border-color:var(--pinkd)}
+.opts input:focus-visible+span{outline:3px solid var(--lilac);outline-offset:2px}
+.summary{background:#fff;border-radius:24px;padding:24px;position:sticky;top:88px;box-shadow:0 18px 40px -18px rgba(17,98,79,.45);border-top:6px solid var(--pink)}
+.summary .total{font-family:Fredoka,sans-serif;font-weight:700;color:var(--pinkd);font-size:clamp(34px,5vw,46px);white-space:nowrap}
+.summary ul{padding-left:18px;margin:10px 0 18px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+textarea,input[type=text]{width:100%;font:16px Nunito,sans-serif;border-radius:14px;border:2px solid var(--line);padding:10px;background:#fff;color:var(--ink)}
+.copied{font-weight:700;color:#178a4a;min-height:1.5em;margin:8px 0 0}
+/* tabelas */
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{padding:12px 10px;border-bottom:2px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--soft)}
+td.n,th.n{text-align:right;white-space:nowrap}td.n{font-weight:800;color:var(--pinkd)}
+/* como encomendar */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{background:#fff;border-radius:24px;padding:22px;box-shadow:var(--shadow)}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;margin-bottom:12px;
+ font:700 20px Fredoka,sans-serif;background:var(--pinks);color:var(--pinkd)}
+.steps li:nth-child(2)::before{background:var(--mints);color:var(--mintd)}
+.steps li:nth-child(3)::before{background:var(--suns);color:var(--sund)}
+.steps li:nth-child(4)::before{background:var(--lilacs);color:var(--lilacd)}
+.steps strong{font-family:Fredoka,sans-serif;font-weight:600;font-size:21px;display:block;margin-bottom:4px}
+/* contato */
+footer{background:var(--pinks)}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+footer p{margin:4px 0}
+.ct{display:flex;align-items:center;gap:10px;margin:8px 0;font-weight:700}
+.ct svg{width:22px;height:22px;flex:none;color:var(--pinkd)}
+.ct a{text-decoration-thickness:2px;text-underline-offset:3px}
+@media(max-width:860px){.hero .wrap,.bgrid{grid-template-columns:minmax(0,1fr)}.summary{position:static}.cake{max-height:360px}}
+@media(max-width:600px){nav a.l{display:none}table{font-size:14px}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:2px solid var(--line)}
+ .stack td,.stack td.n{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}
+ .stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--soft);font-weight:600}}
+</style>
+</head>
+<body>
+<div class="topbar">📅 Somente sob encomenda: faça o seu pedido com antecedência!</div>
+<nav><div class="wrap">
+ <a class="logo" href="#inicio">Delícias <span>da Paty</span></a>
+ <a class="l" href="#bolos">Bolos</a><a class="l" href="#monte">Monte o seu</a><a class="l" href="#docinhos">Docinhos</a><a class="l" href="#salgados">Salgados</a><a class="l" href="#contato">Contato</a>
+ <a class="btn" href="#monte">Encomendar</a>
+</div></nav>
+
+<header class="band hero" id="inicio"><div class="wrap">
+ <div>
+  <span class="kicker">Bolos · Docinhos · Salgados</span>
+  <h1>Bolos do jeitinho que você <em>imagina</em></h1>
+  <p>Escolha a massa, o tamanho e o recheio do seu bolo — e complete a festa com docinhos e salgados por cento.</p>
+  <div class="cta"><a class="btn" href="#bolos">Ver cardápio</a><a class="btn ghost" href="#salgados">Salgados para festa</a></div>
+  <div class="facts"><span class="enc"><i></i>Somente sob encomenda</span><span><i></i>Bolos a partir de R$ 70/kg</span><span><i></i>Cento e meio cento</span></div>
+ </div>
+ <svg class="cake" viewBox="0 0 520 460" role="img" aria-label="Ilustração de um bolo de três andares com morango no topo">
+  <defs>
+   <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#6b3a26"/><stop offset=".6" stop-color="#8a4c31"/><stop offset="1" stop-color="#5a2f1f"/></linearGradient>
+   <linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff6f0"/><stop offset="1" stop-color="#f1ddd4"/></linearGradient>
+   <linearGradient id="g3" x1="0" x2="1"><stop offset="0" stop-color="#f08aa3"/><stop offset=".6" stop-color="#f7a9bb"/><stop offset="1" stop-color="#e0758f"/></linearGradient>
+  </defs>
+  <g aria-hidden="true"><circle cx="60" cy="90" r="9" fill="#ffc23d"/><circle cx="470" cy="70" r="7" fill="#20b894"/><circle cx="440" cy="200" r="11" fill="#9b6bff" opacity=".7"/><circle cx="40" cy="250" r="6" fill="#ff4f8b"/><circle cx="110" cy="40" r="5" fill="#9b6bff"/><circle cx="495" cy="300" r="6" fill="#ffc23d"/>
+   <rect x="380" y="30" width="16" height="6" rx="3" fill="#ff4f8b" transform="rotate(30 388 33)"/><rect x="20" y="170" width="16" height="6" rx="3" fill="#20b894" transform="rotate(-25 28 173)"/><rect x="150" y="120" width="14" height="5" rx="2.5" fill="#ffc23d" transform="rotate(50 157 122)"/></g>
+  <ellipse cx="260" cy="430" rx="230" ry="22" fill="#3a2340" opacity=".12"/>
+  <rect x="40" y="408" width="440" height="16" rx="8" fill="#fff4e8"/><ellipse cx="260" cy="408" rx="220" ry="14" fill="#fff"/>
+  <!-- base -->
+  <rect x="70" y="300" width="380" height="108" rx="14" fill="url(#g1)"/>
+  <ellipse cx="260" cy="300" rx="190" ry="20" fill="#7a4330"/>
+  <path d="M70 300q0-20 190-20t190 20v14q-12 22-24 0t-24 6-26-4-26 10-26-6-28 8-26-4-26 12-26-8-26 6-26-8-26 4-26-6z" fill="#3b2219"/>
+  <circle cx="120" cy="350" r="5" fill="#ffc23d"/><circle cx="200" cy="372" r="5" fill="#20b894"/><circle cx="300" cy="352" r="5" fill="#ff4f8b"/><circle cx="390" cy="374" r="5" fill="#fff"/><circle cx="160" cy="390" r="4" fill="#9b6bff"/><circle cx="350" cy="392" r="4" fill="#ffc23d"/><circle cx="250" cy="388" r="4" fill="#fff"/>
+  <!-- meio -->
+  <rect x="120" y="200" width="280" height="96" rx="12" fill="url(#g2)"/>
+  <ellipse cx="260" cy="200" rx="140" ry="16" fill="#fff"/>
+  <path d="M120 200q0-16 140-16t140 16v10q-10 26-20 2t-22 10-22-4-24 16-22-10-22 8-22-6-22 14-22-10-22 4z" fill="url(#g3)"/>
+  <g fill="#9b6bff"><rect x="150" y="250" width="12" height="4" rx="2" transform="rotate(30 156 252)"/><rect x="230" y="262" width="12" height="4" rx="2" transform="rotate(-20 236 264)"/><rect x="320" y="248" width="12" height="4" rx="2" transform="rotate(60 326 250)"/><rect x="370" y="270" width="12" height="4" rx="2"/></g>
+  <g fill="#20b894"><rect x="190" y="240" width="12" height="4" rx="2" transform="rotate(-40 196 242)"/><rect x="280" y="276" width="12" height="4" rx="2" transform="rotate(20 286 278)"/></g>
+  <!-- topo -->
+  <g class="top">
+   <rect x="170" y="112" width="180" height="84" rx="10" fill="url(#g3)"/>
+   <ellipse cx="260" cy="112" rx="90" ry="12" fill="#f9c3d0"/>
+   <path d="M170 112q0-12 90-12t90 12v8q-8 20-16 2t-18 8-18-2-18 12-20-8-18 6-18-4-16 10-16-6z" fill="#fff"/>
+   <ellipse cx="260" cy="100" rx="22" ry="8" fill="#fff"/>
+   <path d="M260 52c22 0 34 18 30 34s-18 22-30 22-26-6-30-22 8-34 30-34z" fill="#d6304a"/>
+   <path d="M246 60c8-4 16-4 24 2" stroke="#ff8a9d" stroke-width="5" fill="none" stroke-linecap="round"/>
+   <path d="M248 52q12-14 26-4q-6 4-12 2q4 6 0 10q-8-4-14-8z" fill="#3f8a4a"/>
+   <g fill="#fff4e8"><circle cx="252" cy="74" r="2"/><circle cx="268" cy="80" r="2"/><circle cx="258" cy="90" r="2"/><circle cx="276" cy="66" r="2"/></g>
+  </g>
+ </svg>
+</div></header>
+
+<section class="band" id="bolos"><div class="wrap">
+ <h2>Bolos</h2>
+ <p class="lead">Vendidos por quilo. Escolha a massa, o tamanho e o recheio — e, se quiser, um topper para deixar o bolo personalizado.</p>
+ <div class="massas" id="massas"></div>
+ <div class="cols">
+  <div class="box">
+   <h3>Tamanhos e preços</h3>
+   <table class="stack">
+    <thead><tr><th>Tamanho</th><th>Serve</th><th class="n">Massa branca</th><th class="n">Chocolate</th></tr></thead>
+    <tbody id="tams"></tbody>
+   </table>
+  </div>
+  <div class="box">
+   <h3>Recheios</h3>
+   <ul class="chips" id="recs"></ul>
+   <p class="note" style="margin:0"><b style="color:var(--pinkd)">*</b> Recheios com frutas têm acréscimo no valor.<br>Consultar disponibilidade das frutas.</p>
+  </div>
+  <div class="box">
+   <h3>Topper</h3>
+   <p style="margin:0 0 12px">O topper é um enfeite que vai em cima do bolo para deixá-lo ainda mais lindo e personalizado, feito de acordo com o modelo do bolo escolhido.</p>
+   <ul class="plist">
+    <li><span class="nm">Topper simples</span><span class="dots"></span><span class="pr">+ R$ 15,00</span></li>
+    <li><span class="nm">Topo 3D</span><span class="dots"></span><span class="pr">+ R$ 25,00</span></li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+
+<section class="band builder" id="monte"><div class="wrap">
+ <h2>Monte o seu bolo</h2>
+ <p class="lead">Escolha o tamanho, a massa, o recheio e o topper. O valor é calculado na hora e o pedido vai pronto para o nosso WhatsApp.</p>
+ <div class="bgrid">
+  <form id="form"></form>
+  <aside class="summary" aria-live="polite">
+   <div class="note">Estimativa do seu bolo · <b>somente sob encomenda, com antecedência</b></div>
+   <div class="total" id="total">R$ 0</div>
+   <ul id="resumo"></ul>
+   <label for="obs"><b>Observações</b> (tema, frase, data da festa)</label>
+   <textarea id="obs" rows="3" placeholder="Ex.: aniversário da Ana, tema jardim, retirar sábado"></textarea>
+   <div class="actions">
+    <a class="btn wa" id="wa" href="https://wa.me/5538999763471" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>Enviar no WhatsApp</a>
+    <button class="btn ghost" type="button" id="copy">Copiar pedido</button>
+   </div>
+   <p class="copied" id="ok"></p>
+  </aside>
+ </div>
+</div></section>
+
+<section class="band docs" id="docinhos"><div class="wrap">
+ <h2>Docinhos</h2>
+ <p class="lead">Para mesa de festa, lembrancinha ou só para adoçar o dia. Vendidos por cento ou meio cento: toque no <b>+</b> para ir montando o seu pedido.</p>
+ <div class="aviso"><span class="i" aria-hidden="true">📅</span><p><b>Somente sob encomenda.</b> Todos os docinhos, salgados e bolos são feitos por encomenda: faça o seu pedido com antecedência para garantir a sua data.</p></div>
+ <div class="filters" id="fdoces" role="group" aria-label="Filtrar docinhos"></div>
+ <div class="cards" id="doces"></div>
+</div></section>
+
+<section class="band" id="salgados"><div class="wrap">
+ <h2>Salgados para festa</h2>
+ <p class="lead">Fritos, assados e outros salgadinhos. Escolha as quantidades (cento ou meio cento) e mande tudo junto com os docinhos.</p>
+ <div class="aviso"><span class="i" aria-hidden="true">📅</span><p><b>Somente sob encomenda, com antecedência.</b> Os salgados são preparados especialmente para o seu pedido.</p></div>
+ <div class="filters" id="fsal" role="group" aria-label="Filtrar salgados"></div>
+ <div class="cards" id="sal"></div>
+</div></section>
+
+<div class="cart" id="cart" aria-live="polite">
+ <ul id="cartlist" hidden></ul>
+ <div class="sum"><span id="cartcount"></span><b id="carttotal"></b></div>
+ <button class="btn ghost mini" type="button" id="cartsee" aria-expanded="false">Ver itens</button>
+ <button class="btn ghost mini" type="button" id="cartclear">Limpar</button>
+ <a class="btn wa mini" id="cartwa" href="https://wa.me/5538999763471" target="_blank" rel="noopener">Enviar no WhatsApp</a>
+</div>
+
+<section class="band"><div class="wrap">
+ <h2>Como encomendar</h2>
+ <ol class="steps">
+  <li><strong>Encomende com antecedência</strong>Trabalhamos somente sob encomenda. Monte o seu bolo e escolha os docinhos e salgados da festa.</li>
+  <li><strong>Envie</strong>Mande o pedido pelo WhatsApp (38) 99976-3471 com a data e o horário.</li>
+  <li><strong>Pague</strong>Confirme o pedido pagando via Pix na chave (celular) (38) 99976-3471.</li>
+  <li><strong>Retire</strong>Na loja ou com entrega na cidade, fresquinho no dia.</li>
+ </ol>
+</div></section>
+
+<footer class="band" id="contato"><div class="wrap">
+ <div><div class="logo">Delícias <span>da Paty</span></div><p>Bolos, docinhos e salgados feitos com carinho.</p></div>
+ <div><b>Fale com a gente</b>
+  <p class="ct"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg><a href="https://wa.me/5538999763471" target="_blank" rel="noopener">(38) 99976-3471</a></p>
+  <p class="ct"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><a href="https://instagram.com/deliciasdapatyy_" target="_blank" rel="noopener">@deliciasdapatyy_</a></p>
+ </div>
+ <div><b>Chave Pix</b>
+  <p class="ct"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l4 4-4 4-4-4zM6.5 8l4 4-4 4-4-4zM17.5 8l4 4-4 4-4-4zM12 13.5l4 4-4 4-4-4z"/></svg>Celular: (38) 99976-3471</p>
+  <button class="btn mini" type="button" id="pix">Copiar chave Pix</button><p class="copied" id="pixok"></p>
+ </div>
+ <div><b>Endereço</b><p>Avenida Confúcio, 725</p><p>Centro</p></div>
+</div></footer>
+
+<script>
+{
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const $=id=>document.getElementById(id);
+const kgTxt=k=>String(k).replace('.',',')+' kg';
+
+/* ---- bolos ---- */
+const massas=[['Massa branca',70],['Massa de chocolate',75]];
+const tamanhos=[[1,'8 a 10 fatias'],[1.5,'12 a 15 fatias'],[2,'16 a 20 fatias'],[2.5,'20 a 25 fatias'],[3,'25 a 30 fatias']];
+// [nome, leva fruta?]
+const recheios=[['Ninho com Nutella',0],['Ninho trufado',0],['Beijinho trufado',0],['Brigadeiro',0],['Brigadeiro branco',0],['Prestígio',0],
+ ['Quatro leites com abacaxi',1],['Leite Ninho com morango',1],['Abacaxi com coco',1],['Ameixa',1]];
+const toppers=[['Sem topper',0],['Topper simples',15],['Topo 3D',25]];
+$('massas').innerHTML=massas.map(([n,p])=>`<div class="massa"><b>${n}</b><span><span class="pr">${brl(p)}</span> <small>O KILO</small></span></div>`).join('');
+$('tams').innerHTML=tamanhos.map(([k,s])=>`<tr><td data-l="Tamanho"><b>${kgTxt(k)}</b></td><td data-l="Serve">${s}</td><td class="n" data-l="Massa branca">${brl(k*70)}</td><td class="n" data-l="Chocolate">${brl(k*75)}</td></tr>`).join('');
+$('recs').innerHTML=recheios.map(([n,f])=>`<li${f?' class="fr"':''}>${n}</li>`).join('');
+
+/* ---- monte o seu bolo ---- */
+const form=$('form');
+const opt=(name,i,label,checked)=>`<label><input type="radio" name="${name}" value="${i}"${checked?' checked':''}><span>${label}</span></label>`;
+const fs=(t,body)=>`<fieldset><legend>${t}</legend><div class="opts">${body}</div></fieldset>`;
+form.innerHTML=
+ fs('Tamanho',tamanhos.map(([k,s],i)=>opt('tam',i,`${kgTxt(k)} · ${s}`,i===0)).join(''))+
+ fs('Massa',massas.map(([n,p],i)=>opt('massa',i,`${n} · ${brl(p)}/kg`,i===0)).join(''))+
+ fs('Recheio',recheios.map(([n,f],i)=>opt('rec',i,n+(f?' *':''),i===0)).join(''))+
+ fs('Topper',toppers.map(([n,p],i)=>opt('top',i,n+(p?` · +${brl(p)}`:''),i===0)).join(''))+
+ '<p class="note">* Recheio com fruta tem acréscimo no valor — consultar disponibilidade.</p>';
+const total=$('total'),resumo=$('resumo'),obs=$('obs'),ok=$('ok');
+let pedido='';
+const calc=()=>{
+ const [k,s]=tamanhos[+form.elements.tam.value],[mn,mp]=massas[+form.elements.massa.value];
+ const [rn,rf]=recheios[+form.elements.rec.value],[tn,tp]=toppers[+form.elements.top.value];
+ const sum=k*mp+tp;
+ const lines=[['Tamanho',`${kgTxt(k)} (${s})`],['Massa',mn],['Recheio',rn+(rf?' (com fruta: acréscimo a confirmar)':'')],['Topper',tn]];
+ total.textContent=(rf?'a partir de ':'')+brl(sum);
+ resumo.innerHTML=lines.map(([t,l])=>`<li><b>${t}:</b> ${l}</li>`).join('');
+ pedido='Olá! Quero encomendar um bolo:\n'+lines.map(([t,l])=>`• ${t}: ${l}`).join('\n')+`\nEstimativa: ${rf?'a partir de ':''}${brl(sum)}`;
+ ok.textContent='';
+};
+form.addEventListener('change',calc);calc();
+try{obs.value=localStorage.getItem('df-obs')||''}catch(e){}
+obs.addEventListener('input',()=>{try{localStorage.setItem('df-obs',obs.value)}catch(e){}});
+const fullTxt=()=>pedido+(obs.value.trim()?`\nObservações: ${obs.value.trim()}`:'');
+$('wa').addEventListener('click',e=>{e.currentTarget.href='https://wa.me/5538999763471?text='+encodeURIComponent(fullTxt())});
+$('copy').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(fullTxt());ok.textContent='Pedido copiado! Agora é só colar no WhatsApp.'}
+ catch(e){ok.textContent='Não foi possível copiar automaticamente. Selecione o resumo ao lado e copie.'}
+});
+$('pix').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText('+5538999763471');$('pixok').textContent='Chave Pix copiada!'}
+ catch(e){$('pixok').textContent='Copie manualmente: (38) 99976-3471'}
+});
+
+/* ---- docinhos e salgados: [nome, preço, unidade ('c' = cento, 'u' = unidade), categoria, ícone] ---- */
+const doces=[
+ ['Brigadeiro',100,'c','Tradicionais','🍫'],['Beijinho',100,'c','Tradicionais','🥥'],['Casadinho',100,'c','Tradicionais','🍬'],
+ ['Brigadeiro gourmet de ninho',120,'c','Gourmet','🥛'],['Brigadeiro gourmet de churros',120,'c','Gourmet','🥨'],['Brigadeiro gourmet de amendoim',120,'c','Gourmet','🥜'],
+ ['Brigadeiro de café',120,'c','Gourmet','☕'],['Ninho',120,'c','Gourmet','🤍'],
+ ['Ferrero Rocher',150,'c','Especiais','🌰'],['Ninho com Nutella',150,'c','Especiais','🍯'],['Trufas',200,'c','Especiais','💝'],
+];
+const salgados=[
+ ['Coxinha de frango',80,'c','Fritos','🍗'],['Bolinha de queijo',80,'c','Fritos','🧀'],['Risole de presunto e queijo',80,'c','Fritos','🥟'],
+ ['Risole de carne moída',80,'c','Fritos','🥟'],['Croquete de carne',80,'c','Fritos','🥖'],['Croquete de frango',80,'c','Fritos','🥖'],
+ ['Croquete de calabresa',80,'c','Fritos','🥖'],['Enroladinho de salsicha',80,'c','Fritos','🌭'],['Espetinho de frango',80,'c','Fritos','🍢'],['Kibe',80,'c','Fritos','🧆'],
+ ['Empada de frango',100,'c','Assados','🥧'],['Pastel assado de carne',100,'c','Assados','🥐'],
+ ['Mini pizza',2.5,'u','Outros','🍕'],['Barquete',120,'c','Outros','🥗'],['Mini hambúrguer',3,'u','Outros','🍔'],
+];
+const all=[...doces,...salgados];
+const STEP={c:.5,u:10};
+const qtyTxt=(q,u)=>{
+ if(u==='u')return `${q} un.`;
+ const w=Math.floor(q),h=q%1?' e meio':'';
+ return w===0?'meio cento':(w===1?'1 cento':`${w} centos`)+h;
+};
+let cart={};
+try{cart=JSON.parse(localStorage.getItem('dp-festa')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('dp-festa',JSON.stringify(cart))}catch(e){}};
+
+const card=it=>{const [n,p,u,c,ic]=it,q=cart[n]||0;
+ return `<article class="card${q?' on':''}" data-n="${n}"><span class="cat">${c}</span><div class="ic" aria-hidden="true">${ic}</div><h3>${n}</h3>
+ <div><span class="pr">${brl(p)}</span> <span class="un">${u==='c'?'o cento':'a unidade'}</span>${u==='c'?`<div class="meio">Meio cento: ${brl(p/2)}</div>`:''}</div>
+ <div class="qty"><button type="button" data-d="-1" aria-label="Tirar ${n}"${q?'':' disabled'}>−</button><output>${q?qtyTxt(q,u):'—'}</output><button type="button" class="add" data-d="1" aria-label="Adicionar ${n}">+</button></div></article>`};
+
+const sections=[[doces,'doces','fdoces'],[salgados,'sal','fsal']];
+const filt={doces:'Todos',sal:'Todos'};
+const draw=(list,gid,fid)=>{
+ const cats=['Todos',...new Set(list.map(i=>i[3]))];
+ $(fid).innerHTML=cats.map(c=>`<button type="button" class="fchip" aria-pressed="${filt[gid]===c}" data-c="${c}">${c}<small>${c==='Todos'?list.length:list.filter(i=>i[3]===c).length}</small></button>`).join('');
+ $(gid).innerHTML=list.filter(i=>filt[gid]==='Todos'||i[3]===filt[gid]).map(card).join('');
+};
+for(const [list,gid,fid] of sections){
+ draw(list,gid,fid);
+ $(fid).addEventListener('click',e=>{const b=e.target.closest('.fchip');if(!b)return;filt[gid]=b.dataset.c;draw(list,gid,fid)});
+ $(gid).addEventListener('click',e=>{
+  const b=e.target.closest('.qty button');if(!b)return;
+  const el=b.closest('.card'),n=el.dataset.n,it=all.find(i=>i[0]===n),u=it[2];
+  const q=Math.max(0,(cart[n]||0)+ +b.dataset.d*STEP[u]);
+  if(q)cart[n]=q;else delete cart[n];
+  save();
+  el.classList.toggle('on',q>0);el.querySelector('output').textContent=q?qtyTxt(q,u):'—';
+  el.querySelector('[data-d="-1"]').disabled=!q;
+  el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');
+  drawCart();
+ });
+}
+
+const cartEl=$('cart'),cartList=$('cartlist'),cartSee=$('cartsee');
+const lines=()=>all.filter(i=>cart[i[0]]).map(([n,p,u])=>[n,qtyTxt(cart[n],u),cart[n]*p]);
+const drawCart=()=>{
+ const l=lines(),sum=l.reduce((a,x)=>a+x[2],0);
+ cartEl.classList.toggle('show',l.length>0);document.body.classList.toggle('has-cart',l.length>0);
+ cartEl.inert=!l.length;
+ $('cartcount').textContent=`${l.length} ${l.length===1?'item':'itens'} no pedido da festa`;
+ $('carttotal').textContent=brl(sum);
+ cartList.innerHTML=l.map(([n,q,s])=>`<li><span>${q} · ${n}</span><b>${brl(s)}</b></li>`).join('');
+ if(!l.length){cartList.hidden=true;cartSee.setAttribute('aria-expanded','false');cartSee.textContent='Ver itens'}
+};
+cartSee.addEventListener('click',()=>{const open=cartList.hidden;cartList.hidden=!open;cartSee.setAttribute('aria-expanded',open);cartSee.textContent=open?'Fechar':'Ver itens'});
+$('cartclear').addEventListener('click',()=>{cart={};save();for(const s of sections)draw(...s);drawCart()});
+$('cartwa').addEventListener('click',e=>{
+ const l=lines(),sum=l.reduce((a,x)=>a+x[2],0);
+ const txt='Olá! Quero encomendar para a festa:\n'+l.map(([n,q,s])=>`• ${q} de ${n} — ${brl(s)}`).join('\n')+`\nTotal: ${brl(sum)}\nData da festa: `;
+ e.currentTarget.href='https://wa.me/5538999763471?text='+encodeURIComponent(txt);
+});
+drawCart();
+
+/* ---- aparecer ao rolar ---- */
+if('IntersectionObserver' in window){
+ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+ document.querySelectorAll('.box,.massa,.steps li,.summary,h2').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+}
+}
+</script>
+</body>
+</html>
