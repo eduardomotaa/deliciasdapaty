@@ -52,6 +52,12 @@ nav a.l:hover{color:var(--pinkd)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
 .hero p{font-size:18px;max-width:44ch;margin:18px 0 26px}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero .jump-t{margin:0 0 10px;font-size:15px;font-weight:800;color:var(--soft)}
+.jump .btn{min-height:56px;font-size:18px;padding:0 24px}
+.jump .btn span{font-size:22px}
+.jump .doce{background:var(--lilacd);box-shadow:0 8px 20px -8px rgba(91,52,201,.7)}
+.jump .salg{background:var(--mintd);box-shadow:0 8px 20px -8px rgba(17,98,79,.7)}
+nav .links{display:flex;gap:6px 22px}
 .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;font-weight:800;font-size:15px}
 .facts span{display:flex;gap:8px;align-items:center;background:#fff;border-radius:999px;padding:6px 14px;box-shadow:0 4px 14px -8px rgba(58,35,64,.3)}
 .facts i{width:10px;height:10px;border-radius:50%;background:var(--pink)}
@@ -157,14 +163,16 @@ footer p{margin:4px 0}
 .ct svg{width:22px;height:22px;flex:none;color:var(--pinkd)}
 .ct a{text-decoration-thickness:2px;text-underline-offset:3px}
 @media(max-width:860px){.hero .wrap,.bgrid{grid-template-columns:minmax(0,1fr)}.summary{position:static}.car:not(.wide){max-width:400px}.car .prev{left:8px}.car .next{right:8px}}
-@media(max-width:600px){nav a.l{display:none}.opts label{flex:1 1 auto}.opts label>span{width:100%;justify-content:center;text-align:center;padding-block:8px}}
+@media(max-width:600px){nav .links{order:3;flex-basis:100%;justify-content:space-around;gap:4px;border-top:1px solid var(--line)}
+ nav a.l{min-height:40px;padding:6px 4px;font-size:15px}nav .ct-l{display:none}html{scroll-padding-top:116px}
+ .jump{display:grid;grid-template-columns:1fr}.jump .btn{width:100%}.opts label{flex:1 1 auto}.opts label>span{width:100%;justify-content:center;text-align:center;padding-block:8px}}
 </style>
 </head>
 <body>
 <div class="topbar">📅 Somente sob encomenda: faça o seu pedido com antecedência!</div>
 <nav><div class="wrap">
  <a class="logo" href="#inicio">Delícias <span>da Paty</span></a>
- <a class="l" href="#bolos">Bolos</a><a class="l" href="#docinhos">Docinhos</a><a class="l" href="#salgados">Salgados</a><a class="l" href="#contato">Contato</a>
+ <div class="links"><a class="l" href="#bolos">Bolos</a><a class="l" href="#docinhos">Docinhos</a><a class="l" href="#salgados">Salgados</a><a class="l ct-l" href="#contato">Contato</a></div>
  <a class="btn" href="#bolos">Encomendar</a>
 </div></nav>
 
@@ -173,7 +181,8 @@ footer p{margin:4px 0}
   <span class="kicker">Bolos · Docinhos · Salgados</span>
   <h1>Bolos do jeitinho que você <em>imagina</em></h1>
   <p>Escolha a massa, o tamanho e o recheio do seu bolo — e complete a festa com docinhos e salgados por cento.</p>
-  <div class="cta"><a class="btn" href="#bolos">Ver cardápio</a><a class="btn ghost" href="#salgados">Salgados para festa</a></div>
+  <p class="jump-t">Vá direto para:</p>
+  <div class="cta jump"><a class="btn" href="#bolos"><span aria-hidden="true">🎂</span>Bolos</a><a class="btn doce" href="#docinhos"><span aria-hidden="true">🍫</span>Docinhos</a><a class="btn salg" href="#salgados"><span aria-hidden="true">🥟</span>Salgados</a></div>
   <div class="facts"><span class="enc"><i></i>Somente sob encomenda</span><span><i></i>Bolos a partir de R$ 70/kg</span><span><i></i>Cento e meio cento</span></div>
  </div>
  <div class="car" role="region" aria-roledescription="carrossel" aria-label="Fotos dos nossos bolos">
