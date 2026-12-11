@@ -69,11 +69,27 @@ nav .links{display:flex;gap:6px 22px}
 .track::-webkit-scrollbar{display:none}
 .track figure{flex:0 0 100%;margin:0;scroll-snap-align:center;position:relative}
 .track img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
-.car.wide{max-width:760px;margin:0 0 28px}
-.car.wide img{aspect-ratio:4/3}
+/* carrosséis menores de docinhos e salgados */
+.intro{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px 56px;align-items:center;margin-bottom:34px}
+.intro .aviso{margin-bottom:0}
+.car.mini{max-width:340px;margin:0 8px 0 auto;padding-top:6px}
+.car.mini::before,.car.mini::after{content:"";position:absolute;left:0;right:0;top:6px;aspect-ratio:1;border-radius:30px;background:var(--pinks);transform:rotate(-7deg);transition:transform .6s}
+.car.mini::after{background:var(--suns);transform:rotate(5deg)}
+.docs .car.mini::before{background:#e2d3ff}.docs .car.mini::after{background:var(--pinks)}
+#salgados .car.mini::before{background:var(--mints)}
+.car.mini:hover::before{transform:rotate(-10deg) translateX(-6px)}.car.mini:hover::after{transform:rotate(8deg) translateX(6px)}
+.car.mini .track{position:relative;z-index:1;border:8px solid #fff;border-radius:30px;box-shadow:0 30px 50px -24px rgba(58,35,64,.55)}
+.car.mini .track img{aspect-ratio:1;animation:kb 9s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.07)}}
+.car.mini .track figure{overflow:hidden}
+.car .count{position:absolute;z-index:2;top:20px;right:18px;background:rgba(255,255,255,.85);backdrop-filter:blur(6px);color:var(--ink);font-weight:800;font-size:13px;padding:3px 11px;border-radius:999px;letter-spacing:.04em}
+.car.mini .ctrl{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:16px}
+.car.mini .ctrl .nav{position:static;transform:none;width:40px;height:40px;font-size:26px;flex:none}
+.car.mini .ctrl .nav:hover{background:var(--pinkd);color:#fff}
+.car.mini .dots{margin:0}
 .car .nav{position:absolute;top:calc(50% - 20px);transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--pinkd);
  font:600 32px/1 Fredoka,sans-serif;cursor:pointer;box-shadow:0 8px 20px -8px rgba(58,35,64,.45);display:grid;place-items:center;padding-bottom:4px}
-.car .prev{left:-16px}.car .next{right:-16px}
+.car:not(.mini) .prev{left:-16px}.car:not(.mini) .next{right:-16px}
 .dots{display:flex;justify-content:center;gap:2px;margin-top:10px}
 .dots button{width:26px;height:30px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
 .dots button::before{content:"";width:9px;height:9px;border-radius:999px;background:#f3bfd2;transition:width .3s,background .3s}
@@ -162,7 +178,8 @@ footer p{margin:4px 0}
 .ct{display:flex;align-items:center;gap:10px;margin:8px 0;font-weight:700}
 .ct svg{width:22px;height:22px;flex:none;color:var(--pinkd)}
 .ct a{text-decoration-thickness:2px;text-underline-offset:3px}
-@media(max-width:860px){.hero .wrap,.bgrid{grid-template-columns:minmax(0,1fr)}.summary{position:static}.car:not(.wide){max-width:400px}.car .prev{left:8px}.car .next{right:8px}}
+@media(max-width:860px){.hero .wrap,.bgrid{grid-template-columns:minmax(0,1fr)}.summary{position:static}.car:not(.mini){max-width:400px}.car:not(.mini) .prev{left:8px}.car:not(.mini) .next{right:8px}
+ .intro{grid-template-columns:minmax(0,1fr)}.car.mini{margin:6px auto 0;max-width:300px;width:calc(100% - 30px)}}
 @media(max-width:600px){nav .links{order:3;flex-basis:100%;justify-content:space-around;gap:4px;border-top:1px solid var(--line)}
  nav a.l{min-height:40px;padding:6px 4px;font-size:15px}nav .ct-l{display:none}html{scroll-padding-top:116px}
  .jump{display:grid;grid-template-columns:1fr}.jump .btn{width:100%}.opts label{flex:1 1 auto}.opts label>span{width:100%;justify-content:center;text-align:center;padding-block:8px}}
@@ -223,41 +240,45 @@ footer p{margin:4px 0}
 </div></section>
 
 <section class="band docs" id="docinhos"><div class="wrap">
- <h2>Docinhos</h2>
- <p class="lead">Para mesa de festa, lembrancinha ou só para adoçar o dia. Vendidos por cento ou meio cento: toque no <b>+</b> para ir montando o seu pedido.</p>
- <div class="aviso"><span class="i" aria-hidden="true">📅</span><p><b>Somente sob encomenda.</b> Todos os docinhos, salgados e bolos são feitos por encomenda: faça o seu pedido com antecedência para garantir a sua data.</p></div>
- <div class="car wide" role="region" aria-roledescription="carrossel" aria-label="Fotos dos nossos docinhos">
-  <div class="track" tabindex="0">
-   <figure><img src="img/doce-1.jpg" alt="Bandeja com brigadeiros, docinhos com granulado misto e beijinhos" width="1000" height="771"></figure>
-   <figure><img src="img/doce-2.jpg" alt="Caixa de brigadeiros" width="1000" height="1000" loading="lazy"></figure>
-   <figure><img src="img/doce-3.jpg" alt="Trufas brancas com fios de chocolate" width="1000" height="1000" loading="lazy"></figure>
-   <figure><img src="img/doce-4.jpg" alt="Docinhos brancos com detalhe de chocolate em forminhas rosa" width="1000" height="1000" loading="lazy"></figure>
+ <div class="intro">
+  <div class="intro-t">
+   <h2>Docinhos</h2>
+  <p class="lead">Para mesa de festa, lembrancinha ou só para adoçar o dia. Vendidos por cento ou meio cento: toque no <b>+</b> para ir montando o seu pedido.</p>
+  <div class="aviso"><span class="i" aria-hidden="true">📅</span><p><b>Somente sob encomenda.</b> Todos os docinhos, salgados e bolos são feitos por encomenda: faça o seu pedido com antecedência para garantir a sua data.</p></div>
   </div>
-  <button class="nav prev" type="button" aria-label="Foto anterior">‹</button>
-  <button class="nav next" type="button" aria-label="Próxima foto">›</button>
-  <div class="dots"></div>
+  <div class="car mini" role="region" aria-roledescription="carrossel" aria-label="Fotos dos nossos docinhos">
+   <div class="track" tabindex="0">
+    <figure><img src="img/doce-1.jpg" alt="Bandeja com brigadeiros, docinhos com granulado misto e beijinhos" width="1000" height="771"></figure>
+    <figure><img src="img/doce-2.jpg" alt="Caixa de brigadeiros" width="1000" height="1000" loading="lazy"></figure>
+    <figure><img src="img/doce-3.jpg" alt="Trufas brancas com fios de chocolate" width="1000" height="1000" loading="lazy"></figure>
+    <figure><img src="img/doce-4.jpg" alt="Docinhos brancos com detalhe de chocolate em forminhas rosa" width="1000" height="1000" loading="lazy"></figure>
+   </div>
+   <div class="ctrl"><button class="nav prev" type="button" aria-label="Foto anterior">‹</button><div class="dots"></div><button class="nav next" type="button" aria-label="Próxima foto">›</button></div>
+  </div>
  </div>
  <div class="filters" id="fdoces" role="group" aria-label="Filtrar docinhos"></div>
  <div class="cards" id="doces"></div>
 </div></section>
 
 <section class="band" id="salgados"><div class="wrap">
- <h2>Salgados para festa</h2>
- <p class="lead">Fritos, assados e outros salgadinhos. Escolha as quantidades (cento ou meio cento) e mande tudo junto com os docinhos.</p>
- <div class="aviso"><span class="i" aria-hidden="true">📅</span><p><b>Somente sob encomenda, com antecedência.</b> Os salgados são preparados especialmente para o seu pedido.</p></div>
- <div class="car wide" role="region" aria-roledescription="carrossel" aria-label="Fotos dos nossos salgados">
-  <div class="track" tabindex="0">
-   <figure><img src="img/salgado-1.jpg" alt="Caixa de salgados com kibes, bolinhas de queijo e croquetes" width="1000" height="1000"></figure>
-   <figure><img src="img/salgado-2.jpg" alt="Caixa de pastéis dourados" width="1000" height="750" loading="lazy"></figure>
-   <figure><img src="img/salgado-3.jpg" alt="Caixa de salgados sortidos: coxinhas, risoles, kibes e croquetes" width="1000" height="750" loading="lazy"></figure>
-   <figure><img src="img/salgado-4.jpg" alt="Empadas assadas com gergelim" width="1000" height="750" loading="lazy"></figure>
-   <figure><img src="img/salgado-5.jpg" alt="Mini pizzas de frango com milho e de presunto" width="1000" height="1000" loading="lazy"></figure>
-   <figure><img src="img/salgado-6.jpg" alt="Caixa com coxinhas, risoles e kibes" width="1000" height="750" loading="lazy"></figure>
-   <figure><img src="img/salgado-7.jpg" alt="Caixa com coxinhas e bolinhas de queijo" width="1000" height="750" loading="lazy"></figure>
+ <div class="intro">
+  <div class="intro-t">
+   <h2>Salgados para festa</h2>
+  <p class="lead">Fritos, assados e outros salgadinhos. Escolha as quantidades (cento ou meio cento) e mande tudo junto com os docinhos.</p>
+  <div class="aviso"><span class="i" aria-hidden="true">📅</span><p><b>Somente sob encomenda, com antecedência.</b> Os salgados são preparados especialmente para o seu pedido.</p></div>
   </div>
-  <button class="nav prev" type="button" aria-label="Foto anterior">‹</button>
-  <button class="nav next" type="button" aria-label="Próxima foto">›</button>
-  <div class="dots"></div>
+  <div class="car mini" role="region" aria-roledescription="carrossel" aria-label="Fotos dos nossos salgados">
+   <div class="track" tabindex="0">
+    <figure><img src="img/salgado-1.jpg" alt="Caixa de salgados com kibes, bolinhas de queijo e croquetes" width="1000" height="1000"></figure>
+    <figure><img src="img/salgado-2.jpg" alt="Caixa de pastéis dourados" width="1000" height="750" loading="lazy"></figure>
+    <figure><img src="img/salgado-3.jpg" alt="Caixa de salgados sortidos: coxinhas, risoles, kibes e croquetes" width="1000" height="750" loading="lazy"></figure>
+    <figure><img src="img/salgado-4.jpg" alt="Empadas assadas com gergelim" width="1000" height="750" loading="lazy"></figure>
+    <figure><img src="img/salgado-5.jpg" alt="Mini pizzas de frango com milho e de presunto" width="1000" height="1000" loading="lazy"></figure>
+    <figure><img src="img/salgado-6.jpg" alt="Caixa com coxinhas, risoles e kibes" width="1000" height="750" loading="lazy"></figure>
+    <figure><img src="img/salgado-7.jpg" alt="Caixa com coxinhas e bolinhas de queijo" width="1000" height="750" loading="lazy"></figure>
+   </div>
+   <div class="ctrl"><button class="nav prev" type="button" aria-label="Foto anterior">‹</button><div class="dots"></div><button class="nav next" type="button" aria-label="Próxima foto">›</button></div>
+  </div>
  </div>
  <div class="filters" id="fsal" role="group" aria-label="Filtrar salgados"></div>
  <div class="cards" id="sal"></div>
@@ -425,7 +446,9 @@ document.querySelectorAll('.car').forEach((car,ci)=>{
  const db=[...dots.children];
  const idx=()=>Math.round(track.scrollLeft/track.clientWidth);
  const go=i=>{i=(i+slides.length)%slides.length;track.scrollTo({left:i*track.clientWidth,behavior:reduce?'auto':'smooth'})};
- const mark=()=>{const c=idx();db.forEach((b,i)=>b.setAttribute('aria-current',i===c))};
+ let count=null;
+ if(car.classList.contains('mini')){count=document.createElement('span');count.className='count';count.setAttribute('aria-hidden','true');car.append(count)}
+ const mark=()=>{const c=idx();db.forEach((b,i)=>b.setAttribute('aria-current',i===c));if(count)count.textContent=`${c+1} / ${slides.length}`};
  let raf;track.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(mark)},{passive:true});
  mark();
  let hold=0,visible=false;
