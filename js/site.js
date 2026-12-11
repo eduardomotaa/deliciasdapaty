@@ -24,7 +24,7 @@ const burstAt=el=>{const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.t
 
 /* ---- chave Pix (rodapé de todas as páginas) ---- */
 if($('pix'))$('pix').addEventListener('click',async()=>{
- try{await navigator.clipboard.writeText('+5538999763471');$('pixok').textContent='Chave Pix copiada!'}
+ try{await navigator.clipboard.writeText('38999763471');$('pixok').textContent='Chave Pix copiada!'}
  catch(e){$('pixok').textContent='Copie manualmente: (38) 99976-3471'}
 });
 
