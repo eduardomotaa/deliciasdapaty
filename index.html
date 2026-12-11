@@ -4,245 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Delícias da Paty — Bolos, Docinhos e Salgados</title>
-<meta name="claude:search" content="Site de confeitaria com bolos por quilo, tabela de tamanhos, recheios, topper, montador de bolo com preço estimado e envio do pedido pelo WhatsApp, docinhos e salgados por cento. Visual profissional em tons neutros de marfim, bege e café com detalhes dourados, com carrosséis de fotos.">
+<meta name="description" content="Bolos por quilo, docinhos e salgados por cento, somente sob encomenda. Monte o seu pedido e envie pelo WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
-<style>
-/* VOICE: acolhedor e profissional — confeitaria artesanal de confiança.
-   COLOUR and TYPE: neutros quentes (marfim, bege, café) com dourado discreto como destaque; Playfair Display + DM Sans.
-   LAYOUT: faixas claras alternando tons pastel; cartões brancos com sombra suave e faixa colorida no topo. */
-:root{color-scheme:light;
-/* paleta neutra única: marfim, branco, bege, café e dourado */
---bg:#faf7f3;--card:#fff;--tint:#f3ece5;--line:#e8e0d8;--line2:#d8ccc0;
---ink:#2b2420;--soft:#6b6058;--brand:#6b4a3f;--gold:#a67c52;--gold-l:#c9a96e;--on-dark:#efe7df;
---pink:var(--gold);--pinkd:var(--brand);--pinks:var(--tint);
---mint:var(--gold);--mintd:var(--brand);--mints:var(--tint);
---sun:var(--gold);--sund:var(--brand);--suns:var(--tint);
---lilac:var(--gold);--lilacd:var(--brand);--lilacs:var(--tint);
---shadow:0 14px 34px -18px rgba(43,36,32,.3)}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'DM Sans',system-ui,sans-serif;overflow-x:clip}
-html{scroll-padding-top:76px;scroll-behavior:smooth}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-a{color:inherit}
-h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
-h1{font-size:clamp(40px,6vw,64px);font-weight:600;letter-spacing:-.01em}h1 em{font-style:italic;font-weight:600;color:var(--pinkd)}
-h2{font-size:clamp(32px,4.2vw,46px);margin-bottom:10px}h3{font-size:21px}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding:clamp(40px,5.5vw,88px) max(5vw,16px)}
-.lead{font-size:17px;color:var(--soft);max-width:62ch;margin:0 0 26px}
-.note{font-size:13px;color:var(--soft)}
-.kicker{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--pink);margin-bottom:14px}
-.kicker::before{content:"";width:28px;height:1px;background:currentColor}
-/* nav */
-nav{position:sticky;top:0;z-index:10;background:rgba(250,247,243,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:10px max(5vw,16px)}
-.logo{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:27px;text-decoration:none;margin-right:auto}
-.logo span{color:var(--pink)}
-nav a.l{text-decoration:none;font-weight:700;padding:10px 2px;min-height:44px;display:inline-flex;align-items:center}
-nav a.l:hover{color:var(--pinkd)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:0;
- background:var(--pinkd);color:#fff;font:700 16px 'DM Sans',sans-serif;text-decoration:none;cursor:pointer;
- box-shadow:0 8px 20px -8px rgba(43,36,32,.7);transition:transform .15s,filter .15s}
-.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
-.btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
-.btn.wa{background:var(--brand);box-shadow:0 8px 20px -8px rgba(43,36,32,.7)}
-.btn.mini{min-height:38px;padding:0 14px;font-size:14px}
-.btn svg{width:20px;height:20px;flex:none}
-:focus-visible{outline:3px solid var(--lilac);outline-offset:3px}
-/* hero */
-.hero{background:linear-gradient(180deg,#f3ece5,#faf7f3)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
-.hero p{font-size:18px;max-width:44ch;margin:18px 0 26px}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
-.hero .jump-t{margin:0 0 10px;font-size:15px;font-weight:700;color:var(--soft)}
-.jump .btn{min-height:56px;font-size:18px;padding:0 24px}
-.jump .btn span{font-size:22px}
-.jump .doce{background:var(--lilacd);box-shadow:0 8px 20px -8px rgba(43,36,32,.7)}
-.jump .salg{background:var(--mintd);box-shadow:0 8px 20px -8px rgba(43,36,32,.7)}
-nav .links{display:flex;gap:6px 22px}
-.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;font-weight:700;font-size:15px}
-.facts span{display:flex;gap:8px;align-items:center;background:#fff;border-radius:999px;padding:6px 14px;box-shadow:0 4px 14px -8px rgba(43,36,32,.3)}
-.facts i{width:10px;height:10px;border-radius:50%;background:var(--pink)}
-.facts span:nth-child(2) i{background:var(--mint)}.facts span:nth-child(3) i{background:var(--sun)}
-/* carrossel de fotos */
-.car{position:relative;max-width:460px;width:100%;margin:0 auto}
-.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;border-radius:28px;scrollbar-width:none;background:#fff;
- box-shadow:0 24px 50px -20px rgba(43,36,32,.55);outline-offset:4px}
-.track::-webkit-scrollbar{display:none}
-.track figure{flex:0 0 100%;margin:0;scroll-snap-align:center;position:relative}
-.track img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
-/* carrosséis menores de docinhos e salgados */
-.intro{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px 56px;align-items:center;margin-bottom:34px}
-.intro .aviso{margin-bottom:0}
-.car.mini{max-width:340px;margin:0 8px 0 auto;padding-top:6px}
-.car.mini::before,.car.mini::after{content:"";position:absolute;left:0;right:0;top:6px;aspect-ratio:1;border-radius:30px;background:var(--pinks);transform:rotate(-7deg);transition:transform .6s}
-.car.mini::after{background:var(--suns);transform:rotate(5deg)}
-.docs .car.mini::before{background:var(--tint)}.docs .car.mini::after{background:var(--pinks)}
-#salgados .car.mini::before{background:var(--mints)}
-.car.mini:hover::before{transform:rotate(-10deg) translateX(-6px)}.car.mini:hover::after{transform:rotate(8deg) translateX(6px)}
-.car.mini .track{position:relative;z-index:1;border:8px solid #fff;border-radius:30px;box-shadow:0 30px 50px -24px rgba(43,36,32,.55)}
-.car.mini .track img{aspect-ratio:1;animation:kb 9s ease-in-out infinite alternate}
-@keyframes kb{to{transform:scale(1.07)}}
-.car.mini .track figure{overflow:hidden}
-.car .count{position:absolute;z-index:2;top:20px;right:18px;background:rgba(255,255,255,.85);backdrop-filter:blur(6px);color:var(--ink);font-weight:700;font-size:13px;padding:3px 11px;border-radius:999px;letter-spacing:.04em}
-.car.mini .ctrl{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:16px}
-.car.mini .ctrl .nav{position:static;transform:none;width:40px;height:40px;font-size:26px;flex:none}
-.car.mini .ctrl .nav:hover{background:var(--pinkd);color:#fff}
-.car.mini .dots{margin:0}
-.car .nav{position:absolute;top:calc(50% - 20px);transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--pinkd);
- font:600 32px/1 'Playfair Display',Georgia,serif;cursor:pointer;box-shadow:0 8px 20px -8px rgba(43,36,32,.45);display:grid;place-items:center;padding-bottom:4px}
-.car:not(.mini) .prev{left:-16px}.car:not(.mini) .next{right:-16px}
-.dots{display:flex;justify-content:center;gap:2px;margin-top:10px}
-.dots button{width:26px;height:30px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
-.dots button::before{content:"";width:9px;height:9px;border-radius:999px;background:var(--line2);transition:width .3s,background .3s}
-.dots button[aria-current=true]{width:40px}
-.dots button[aria-current=true]::before{width:28px;background:var(--pinkd)}
-.docs{background:#fff}
-/* docinhos e salgados interativos */
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-.fchip{min-height:42px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink);font:700 15px 'DM Sans',sans-serif;cursor:pointer;transition:background .2s,color .2s,transform .15s}
-.fchip:hover{transform:translateY(-2px)}
-.fchip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-.fchip small{opacity:.7;font-weight:700;margin-left:4px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
-.card{position:relative;background:#fff;border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow);border:3px solid transparent;
- transition:transform .25s,box-shadow .25s,border-color .25s;animation:pop .4s backwards}
-.card:hover{transform:translateY(-4px);box-shadow:0 22px 40px -18px rgba(43,36,32,.45)}
-.card.on{border-color:var(--pink)}
-.card .ic{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:30px;background:var(--pinks);transition:transform .3s}
-.card:nth-child(4n+2) .ic{background:var(--mints)}.card:nth-child(4n+3) .ic{background:var(--suns)}.card:nth-child(4n) .ic{background:var(--lilacs)}
-.card:hover .ic{transform:scale(1.06)}
-.card.bump .ic{animation:wig .45s}
-.card h3{font-size:18px;flex:1}
-.card .pr{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:23px;color:var(--pinkd)}.card .un{font-size:13px;color:var(--soft);font-weight:700}
-.card .cat{position:absolute;top:16px;right:16px;font-size:12px;font-weight:700;color:var(--soft);background:var(--bg);border-radius:999px;padding:2px 10px}
-.qty{display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--bg);border-radius:999px;padding:4px}
-.qty button{width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:var(--pinkd);font:700 24px/1 'Playfair Display',Georgia,serif;cursor:pointer;box-shadow:0 3px 10px -5px rgba(43,36,32,.4);transition:transform .12s}
-.qty button:active{transform:scale(.9)}
-.qty button.add{background:var(--pinkd);color:#fff}
-.qty button:disabled{opacity:.35;cursor:default}
-.qty output{font-weight:700;font-size:15px;text-align:center}
-@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.95)}}
-@keyframes wig{30%{transform:rotate(-14deg) scale(1.15)}60%{transform:rotate(10deg) scale(1.1)}}
-.cart{position:fixed;left:50%;bottom:14px;z-index:20;width:min(720px,calc(100% - 20px));transform:translate(-50%,160%);
- background:var(--ink);color:#fff;border-radius:24px;padding:12px 12px 12px 22px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
- box-shadow:0 22px 44px -14px rgba(43,36,32,.6);transition:transform .45s cubic-bezier(.2,1.3,.4,1)}
-.cart.show{transform:translate(-50%,0)}
-.cart .sum{margin-right:auto;display:flex;flex-direction:column;line-height:1.2}
-.cart .sum span{font-size:14px;opacity:.8;font-weight:700}
-.card .meio{font-size:13px;font-weight:700;color:var(--mintd)}
-.topbar{background:var(--ink);color:var(--on-dark);text-align:center;font-weight:500;font-size:13px;letter-spacing:.06em;padding:8px max(5vw,16px)}
-.aviso{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-left:4px solid var(--pink);border-radius:6px 16px 16px 6px;padding:14px 18px;margin:0 0 24px;max-width:760px}
-
-.aviso p{margin:0}
-.facts span.enc{background:var(--pinkd);color:#fff}.facts span.enc i{background:#fff}
-.cart .sum b{font-family:'Playfair Display',Georgia,serif;font-size:24px;color:var(--sun)}
-.cart .btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
-.cart ul{flex-basis:100%;list-style:none;margin:0 0 6px;padding:4px 0 10px;border-bottom:1px solid rgba(255,255,255,.2);max-height:40vh;overflow:auto;font-size:15px}
-.cart li{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
-body.has-cart footer{padding-bottom:130px}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
-.reveal.in{opacity:1;transform:none}
-/* builder */
-.builder{background:var(--tint)}
-.bgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
-fieldset{border:0;margin:0 0 20px;padding:0}
-legend{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:19px;margin-bottom:10px}
-.opts{display:flex;flex-wrap:wrap;gap:8px}
-.opts label{cursor:pointer}
-.opts input{position:absolute;opacity:0}
-.opts label>span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#fff;border:2px solid var(--line2);font-weight:700;transition:background .15s,border-color .15s}
-.opts label:hover>span{border-color:var(--mint)}
-.opts input:checked+span{background:var(--pinkd);color:#fff;border-color:var(--pinkd)}
-.opts input:checked+span .tp{color:#fff}
-.tp{margin-left:8px;font-weight:700;color:var(--pinkd)}
-.hint{margin:-4px 0 10px;font-size:14px;color:var(--soft)}
-.opts input:focus-visible+span{outline:3px solid var(--lilac);outline-offset:2px}
-.summary{background:#fff;border-radius:24px;padding:24px;position:sticky;top:88px;box-shadow:0 18px 40px -18px rgba(43,36,32,.45);border-top:6px solid var(--pink)}
-.summary .total{font-family:'Playfair Display',Georgia,serif;font-weight:700;color:var(--pinkd);font-size:clamp(34px,5vw,46px);white-space:nowrap}
-.summary ul{padding-left:18px;margin:10px 0 18px}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
-textarea,input[type=text]{width:100%;font:16px 'DM Sans',sans-serif;border-radius:14px;border:2px solid var(--line);padding:10px;background:#fff;color:var(--ink)}
-.copied{font-weight:700;color:var(--brand);min-height:1.5em;margin:8px 0 0}
-/* como encomendar */
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;list-style:none;padding:0;margin:0;counter-reset:s}
-.steps li{background:#fff;border-radius:24px;padding:22px;box-shadow:var(--shadow)}
-.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;margin-bottom:12px;
- font:700 20px 'Playfair Display',Georgia,serif;background:var(--pinks);color:var(--pinkd)}
-.steps li:nth-child(2)::before{background:var(--mints);color:var(--mintd)}
-.steps li:nth-child(3)::before{background:var(--suns);color:var(--sund)}
-.steps li:nth-child(4)::before{background:var(--lilacs);color:var(--lilacd)}
-.steps strong{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:21px;display:block;margin-bottom:4px}
-/* contato */
-footer{background:var(--ink);color:var(--on-dark)}footer b{color:#fff;font-family:'Playfair Display',Georgia,serif;font-size:18px;font-weight:600}footer .logo{color:#fff}footer .logo span{color:var(--gold-l)}footer .ct a{color:#fff}footer .btn.mini{background:var(--gold-l);color:var(--ink);box-shadow:none}footer .copied{color:var(--gold-l)}
-footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
-footer p{margin:4px 0}
-.ct{display:flex;align-items:center;gap:10px;margin:8px 0;font-weight:700}
-.ct svg{width:22px;height:22px;flex:none;color:var(--gold-l)}
-.ct a{text-decoration-thickness:2px;text-underline-offset:3px}
-/* ===== página mais animada e legível ===== */
-.band{position:relative}
-/* seções em "folhas" arredondadas que se sobrepõem */
-.builder,.docs,#salgados,.how,footer{border-radius:32px 32px 0 0;margin-top:-28px;box-shadow:0 -16px 30px -26px rgba(43,36,32,.3)}
-.how{background:#fff}
-/* barra de progresso */
-.progress{position:fixed;top:0;left:0;height:4px;width:100%;z-index:40;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--pink),var(--sun),var(--mint),var(--lilac))}
-/* topo */
-.hero{overflow:hidden}
-.hero .wrap{position:relative;z-index:1}
-.hero .wrap>div:first-child>*{animation:up .7s cubic-bezier(.2,.8,.3,1) backwards}
-.hero .wrap>div:first-child>:nth-child(2){animation-delay:.08s}.hero .wrap>div:first-child>:nth-child(3){animation-delay:.16s}
-.hero .wrap>div:first-child>:nth-child(4){animation-delay:.24s}.hero .wrap>div:first-child>:nth-child(5){animation-delay:.32s}.hero .wrap>div:first-child>:nth-child(6){animation-delay:.4s}
-.hero .car{animation:up .9s .2s cubic-bezier(.2,.8,.3,1) backwards}
-@keyframes up{from{opacity:0;transform:translateY(24px)}}
-
-/* faixa rolante */
-.marquee{background:var(--ink);color:var(--on-dark);overflow:hidden;padding:16px 0 46px;font:italic 500 19px 'Playfair Display',Georgia,serif;white-space:nowrap}
-.mq-in span::after{content:"✦";color:var(--gold-l);font-style:normal;font-size:12px;margin-left:34px}
-.mq-in{display:inline-flex;gap:34px;padding-right:34px;animation:mq 32s linear infinite}
-.mq-in span{display:inline-flex;gap:10px;align-items:center}
-@keyframes mq{to{transform:translateX(-50%)}}
-/* etiquetas acima dos títulos */
-.sec-k{margin-bottom:10px}
-
-
-
-
-/* cartões aparecendo em sequência */
-.card.rv{opacity:0;transform:translateY(22px)}
-.card.rv.in{opacity:1;transform:none;transition:opacity .5s,transform .5s}
-/* valor do bolo */
-.total.pop{animation:tpop .4s}
-@keyframes tpop{40%{transform:scale(1.08);color:var(--pink)}}
-/* confete */
-.cf{position:fixed;z-index:60;width:9px;height:9px;border-radius:2px;pointer-events:none}
-/* botão flutuante do WhatsApp */
-.fab{position:fixed;right:16px;bottom:18px;z-index:19;width:60px;height:60px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;
- box-shadow:0 12px 26px -10px rgba(43,36,32,.8);transition:transform .3s,opacity .3s}
-.fab svg{width:32px;height:32px}
-.fab::before{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--brand);animation:ring 2.2s ease-out infinite}
-@keyframes ring{to{transform:scale(1.6);opacity:0}}
-.fab:hover{transform:scale(1.08)}
-body.has-cart .fab{opacity:0;pointer-events:none;transform:scale(.6)}
-.steps li{transition:transform .25s}.steps li:hover{transform:translateY(-4px)}
-@media(max-width:860px){.hero .wrap,.bgrid{grid-template-columns:minmax(0,1fr)}.summary{position:static}.car:not(.mini){max-width:400px}.car:not(.mini) .prev{left:8px}.car:not(.mini) .next{right:8px}
- .intro{grid-template-columns:minmax(0,1fr)}.car.mini{margin:6px auto 0;max-width:300px;width:calc(100% - 30px)}}
-@media(max-width:600px){body{font-size:17px}.lead{font-size:18px}.card h3{font-size:19px} .builder,.docs,#salgados,.how,footer{border-radius:30px 30px 0 0}.marquee{font-size:17px}
- nav .links{order:3;flex-basis:100%;justify-content:space-around;gap:4px;border-top:1px solid var(--line)}
- nav a.l{min-height:40px;padding:6px 4px;font-size:15px}nav .ct-l{display:none}html{scroll-padding-top:116px}
- .jump{display:grid;grid-template-columns:1fr}.jump .btn{width:100%}.opts label{flex:1 1 auto}.opts label>span{width:100%;justify-content:center;text-align:center;padding-block:8px}}
-</style>
+<link rel="stylesheet" href="css/site.css">
 </head>
-<body>
-<div class="progress" id="progress" aria-hidden="true"></div>
+<body><div class="progress" id="progress" aria-hidden="true"></div>
 <div class="topbar">Somente sob encomenda: faça o seu pedido com antecedência!</div>
 <nav><div class="wrap">
- <a class="logo" href="#inicio">Delícias <span>da Paty</span></a>
- <div class="links"><a class="l" href="#bolos">Bolos</a><a class="l" href="#docinhos">Docinhos</a><a class="l" href="#salgados">Salgados</a><a class="l ct-l" href="#contato">Contato</a></div>
- <a class="btn" href="#bolos">Encomendar</a>
+ <a class="logo" href="index.html">Delícias <span>da Paty</span></a>
+ <div class="links"><a class="l" href="bolos.html">Bolos</a><a class="l" href="docinhos.html">Docinhos</a><a class="l" href="salgados.html">Salgados</a><a class="l ct-l" href="#contato">Contato</a></div>
+ <a class="btn" href="bolos.html">Encomendar</a>
 </div></nav>
-
 <header class="band hero" id="inicio">
 <div class="wrap">
  <div>
@@ -250,7 +23,7 @@ body.has-cart .fab{opacity:0;pointer-events:none;transform:scale(.6)}
   <h1>Bolos do jeitinho que você <em>imagina</em></h1>
   <p>Escolha a massa, o tamanho e o recheio do seu bolo — e complete a festa com docinhos e salgados por cento.</p>
   <p class="jump-t">Vá direto para:</p>
-  <div class="cta jump"><a class="btn" href="#bolos">Bolos</a><a class="btn doce" href="#docinhos">Docinhos</a><a class="btn salg" href="#salgados">Salgados</a></div>
+  <div class="cta jump"><a class="btn" href="bolos.html">Bolos</a><a class="btn doce" href="docinhos.html">Docinhos</a><a class="btn salg" href="salgados.html">Salgados</a></div>
   <div class="facts"><span class="enc"><i></i>Somente sob encomenda</span><span><i></i>Bolos a partir de R$ 70/kg</span><span><i></i>Cento e meio cento</span></div>
  </div>
  <div class="car" role="region" aria-roledescription="carrossel" aria-label="Fotos dos nossos bolos">
@@ -271,82 +44,16 @@ body.has-cart .fab{opacity:0;pointer-events:none;transform:scale(.6)}
 </div></header>
 <div class="marquee" aria-hidden="true"><div class="mq-in"><span>Bolos por quilo</span><span>Brigadeiro</span><span>Beijinho</span><span>Coxinha</span><span>Bolinha de queijo</span><span>Trufas</span><span>Empada</span><span>Mini pizza</span><span>Ferrero Rocher</span><span>Kibe</span><span>Somente sob encomenda</span><span>Bolos por quilo</span><span>Brigadeiro</span><span>Beijinho</span><span>Coxinha</span><span>Bolinha de queijo</span><span>Trufas</span><span>Empada</span><span>Mini pizza</span><span>Ferrero Rocher</span><span>Kibe</span><span>Somente sob encomenda</span></div></div>
 
-<section class="band builder" id="bolos"><div class="wrap">
- <span class="kicker sec-k">Feito do seu jeito</span>
- <h2>Bolos</h2>
- <p class="lead">Vendidos por quilo: <b>massa branca R$ 70,00/kg</b> e <b>chocolate R$ 75,00/kg</b>. Toque nas opções abaixo, o valor aparece na hora e o pedido vai pronto para o nosso WhatsApp.</p>
- <div class="bgrid" id="monte">
-  <form id="form"></form>
-  <aside class="summary" aria-live="polite">
-   <div class="note">Estimativa do seu bolo · <b>somente sob encomenda, com antecedência</b></div>
-   <div class="total" id="total">R$ 0</div>
-   <ul id="resumo"></ul>
-   <label for="obs"><b>Observações</b> (tema, frase, data da festa)</label>
-   <textarea id="obs" rows="3" placeholder="Ex.: aniversário da Ana, tema jardim, retirar sábado"></textarea>
-   <div class="actions">
-    <a class="btn wa" id="wa" href="https://wa.me/5538999763471" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>Enviar no WhatsApp</a>
-    <button class="btn ghost" type="button" id="copy">Copiar pedido</button>
-   </div>
-   <p class="copied" id="ok"></p>
-  </aside>
+<section class="band how home-cats"><div class="wrap">
+ <span class="kicker sec-k">Nosso cardápio</span>
+ <h2>O que você procura?</h2>
+ <p class="lead">Escolha uma categoria para ver as opções, os preços e montar o seu pedido.</p>
+ <div class="cats">
+  <a class="cat" href="bolos.html"><figure><img src="img/bolo-6.jpg" alt="Bolo branco com laço dourado" loading="lazy"></figure><div><h3>Bolos</h3><p>Escolha massa, tamanho, recheio e topper. O valor aparece na hora.</p><span class="from">A partir de R$ 70,00 o kg</span><span class="go">Montar meu bolo</span></div></a>
+  <a class="cat" href="docinhos.html"><figure><img src="img/doce-2.jpg" alt="Caixa de brigadeiros" loading="lazy"></figure><div><h3>Docinhos</h3><p>Brigadeiros, beijinhos, gourmet e trufas para a mesa da festa.</p><span class="from">A partir de R$ 50,00 o meio cento</span><span class="go">Ver docinhos</span></div></a>
+  <a class="cat" href="salgados.html"><figure><img src="img/salgado-3.jpg" alt="Caixa de salgados sortidos" loading="lazy"></figure><div><h3>Salgados</h3><p>Coxinha, kibe, risole, empada, mini pizza e muito mais.</p><span class="from">A partir de R$ 40,00 o meio cento</span><span class="go">Ver salgados</span></div></a>
  </div>
 </div></section>
-
-<section class="band docs" id="docinhos"><div class="wrap">
- <div class="intro">
-  <div class="intro-t">
-   <span class="kicker sec-k">Cento ou meio cento</span>
-   <h2>Docinhos</h2>
-  <p class="lead">Para mesa de festa, lembrancinha ou só para adoçar o dia. Vendidos por cento ou meio cento: toque no <b>+</b> para ir montando o seu pedido.</p>
-  <div class="aviso"><p><b>Somente sob encomenda.</b> Todos os docinhos, salgados e bolos são feitos por encomenda: faça o seu pedido com antecedência para garantir a sua data.</p></div>
-  </div>
-  <div class="car mini" role="region" aria-roledescription="carrossel" aria-label="Fotos dos nossos docinhos">
-   <div class="track" tabindex="0">
-    <figure><img src="img/doce-1.jpg" alt="Bandeja com brigadeiros, docinhos com granulado misto e beijinhos" width="1000" height="771"></figure>
-    <figure><img src="img/doce-2.jpg" alt="Caixa de brigadeiros" width="1000" height="1000" loading="lazy"></figure>
-    <figure><img src="img/doce-3.jpg" alt="Trufas brancas com fios de chocolate" width="1000" height="1000" loading="lazy"></figure>
-    <figure><img src="img/doce-4.jpg" alt="Docinhos brancos com detalhe de chocolate em forminhas rosa" width="1000" height="1000" loading="lazy"></figure>
-   </div>
-   <div class="ctrl"><button class="nav prev" type="button" aria-label="Foto anterior">‹</button><div class="dots"></div><button class="nav next" type="button" aria-label="Próxima foto">›</button></div>
-  </div>
- </div>
- <div class="filters" id="fdoces" role="group" aria-label="Filtrar docinhos"></div>
- <div class="cards" id="doces"></div>
-</div></section>
-
-<section class="band" id="salgados"><div class="wrap">
- <div class="intro">
-  <div class="intro-t">
-   <span class="kicker sec-k">Fritos e assados</span>
-   <h2>Salgados para festa</h2>
-  <p class="lead">Fritos, assados e outros salgadinhos. Escolha as quantidades (cento ou meio cento) e mande tudo junto com os docinhos.</p>
-  <div class="aviso"><p><b>Somente sob encomenda, com antecedência.</b> Os salgados são preparados especialmente para o seu pedido.</p></div>
-  </div>
-  <div class="car mini" role="region" aria-roledescription="carrossel" aria-label="Fotos dos nossos salgados">
-   <div class="track" tabindex="0">
-    <figure><img src="img/salgado-1.jpg" alt="Caixa de salgados com kibes, bolinhas de queijo e croquetes" width="1000" height="1000"></figure>
-    <figure><img src="img/salgado-2.jpg" alt="Caixa de pastéis dourados" width="1000" height="750" loading="lazy"></figure>
-    <figure><img src="img/salgado-3.jpg" alt="Caixa de salgados sortidos: coxinhas, risoles, kibes e croquetes" width="1000" height="750" loading="lazy"></figure>
-    <figure><img src="img/salgado-4.jpg" alt="Empadas assadas com gergelim" width="1000" height="750" loading="lazy"></figure>
-    <figure><img src="img/salgado-5.jpg" alt="Mini pizzas de frango com milho e de presunto" width="1000" height="1000" loading="lazy"></figure>
-    <figure><img src="img/salgado-6.jpg" alt="Caixa com coxinhas, risoles e kibes" width="1000" height="750" loading="lazy"></figure>
-    <figure><img src="img/salgado-7.jpg" alt="Caixa com coxinhas e bolinhas de queijo" width="1000" height="750" loading="lazy"></figure>
-   </div>
-   <div class="ctrl"><button class="nav prev" type="button" aria-label="Foto anterior">‹</button><div class="dots"></div><button class="nav next" type="button" aria-label="Próxima foto">›</button></div>
-  </div>
- </div>
- <div class="filters" id="fsal" role="group" aria-label="Filtrar salgados"></div>
- <div class="cards" id="sal"></div>
-</div></section>
-
-<div class="cart" id="cart" aria-live="polite">
- <ul id="cartlist" hidden></ul>
- <div class="sum"><span id="cartcount"></span><b id="carttotal"></b></div>
- <button class="btn ghost mini" type="button" id="cartsee" aria-expanded="false">Ver itens</button>
- <button class="btn ghost mini" type="button" id="cartclear">Limpar</button>
- <a class="btn wa mini" id="cartwa" href="https://wa.me/5538999763471" target="_blank" rel="noopener">Enviar no WhatsApp</a>
-</div>
-
 <section class="band how"><div class="wrap">
  <span class="kicker sec-k">Simples assim</span>
  <h2>Como encomendar</h2>
@@ -357,7 +64,6 @@ body.has-cart .fab{opacity:0;pointer-events:none;transform:scale(.6)}
   <li><strong>Retire</strong>Na loja ou com entrega na cidade, fresquinho no dia.</li>
  </ol>
 </div></section>
-
 <a class="fab" href="https://wa.me/5538999763471" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg></a>
 
 <footer class="band" id="contato"><div class="wrap">
@@ -373,203 +79,6 @@ body.has-cart .fab{opacity:0;pointer-events:none;transform:scale(.6)}
  <div><b>Endereço</b><p>Avenida Confúcio, 725</p><p>Centro</p></div>
 </div></footer>
 
-<script>
-{
-const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-const $=id=>document.getElementById(id);
-const kgTxt=k=>String(k).replace('.',',')+' kg';
-
-/* ---- bolos ---- */
-const massas=[['Massa branca',70],['Massa de chocolate',75]];
-const tamanhos=[[1,'8 a 10 fatias'],[1.5,'12 a 15 fatias'],[2,'16 a 20 fatias'],[2.5,'20 a 25 fatias'],[3,'25 a 30 fatias']];
-// [nome, leva fruta?]
-const recheios=[['Ninho com Nutella',0],['Ninho trufado',0],['Beijinho trufado',0],['Brigadeiro',0],['Brigadeiro branco',0],['Prestígio',0],
- ['Quatro leites com abacaxi',1],['Leite Ninho com morango',1],['Abacaxi com coco',1],['Ameixa',1]];
-const toppers=[['Sem topper',0],['Topper simples',15],['Topo 3D',25]];
-
-/* ---- monte o seu bolo ---- */
-const form=$('form');
-const opt=(name,i,label,checked)=>`<label><input type="radio" name="${name}" value="${i}"${checked?' checked':''}><span>${label}</span></label>`;
-const fs=(t,body,hint)=>`<fieldset><legend>${t}</legend>${hint?`<p class="hint">${hint}</p>`:''}<div class="opts">${body}</div></fieldset>`;
-form.innerHTML=
- fs('1. Massa',massas.map(([n,p],i)=>opt('massa',i,`${n} · ${brl(p)}/kg`,i===0)).join(''))+
- fs('2. Tamanho',tamanhos.map(([k,s],i)=>opt('tam',i,`<b>${kgTxt(k)}</b>&nbsp;· ${s}<small class="tp" data-k="${k}"></small>`,i===0)).join(''))+
- fs('3. Recheio',recheios.map(([n,f],i)=>opt('rec',i,n+(f?' *':''),i===0)).join(''),'* Recheios com fruta têm acréscimo no valor. Consultar disponibilidade das frutas.')+
- fs('4. Topper',toppers.map(([n,p],i)=>opt('top',i,n+(p?` · +${brl(p)}`:''),i===0)).join(''),'Enfeite personalizado que vai em cima do bolo, feito de acordo com o modelo escolhido.');
-const total=$('total'),resumo=$('resumo'),obs=$('obs'),ok=$('ok');
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-/* valor do bolo "contando" até o novo número */
-let shown=null,tRaf;
-const animTotal=(to,pre)=>{
- cancelAnimationFrame(tRaf);
- if(shown===null||reduce){shown=to;total.textContent=pre+brl(to);return}
- const from=shown,t0=performance.now();
- total.classList.remove('pop');void total.offsetWidth;total.classList.add('pop');
- const step=now=>{const k=Math.min(1,(now-t0)/450),v=from+(to-from)*(1-Math.pow(1-k,3));
-  total.textContent=pre+brl(Math.round(v*100)/100);if(k<1)tRaf=requestAnimationFrame(step);else shown=to};
- tRaf=requestAnimationFrame(step);
-};
-/* confete */
-const COLORS=['#6b4a3f','#a67c52','#c9a96e','#2b2420'];
-const burst=(x,y,n=14)=>{
- if(reduce||!document.body.animate)return;
- for(let i=0;i<n;i++){
-  const s=document.createElement('span');s.className='cf';s.style.left=x+'px';s.style.top=y+'px';s.style.background=COLORS[i%COLORS.length];
-  if(i%3===0)s.style.borderRadius='50%';
-  document.body.append(s);
-  const a=Math.random()*Math.PI*2,d=40+Math.random()*70;
-  s.animate([{transform:'translate(-50%,-50%) rotate(0)',opacity:1},{transform:`translate(${Math.cos(a)*d-4}px,${Math.sin(a)*d+30}px) rotate(${360*Math.random()}deg)`,opacity:0}],
-   {duration:700+Math.random()*300,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>s.remove();
- }
-};
-const burstAt=el=>{const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2)};
-let pedido='';
-const calc=()=>{
- const [k,s]=tamanhos[+form.elements.tam.value],[mn,mp]=massas[+form.elements.massa.value];
- const [rn,rf]=recheios[+form.elements.rec.value],[tn,tp]=toppers[+form.elements.top.value];
- const sum=k*mp+tp;
- form.querySelectorAll('.tp').forEach(el=>el.textContent=brl(+el.dataset.k*mp));
- const lines=[['Tamanho',`${kgTxt(k)} (${s})`],['Massa',mn],['Recheio',rn+(rf?' (com fruta: acréscimo a confirmar)':'')],['Topper',tn]];
- animTotal(sum,rf?'a partir de ':'');
- resumo.innerHTML=lines.map(([t,l])=>`<li><b>${t}:</b> ${l}</li>`).join('');
- pedido='Olá! Quero encomendar um bolo:\n'+lines.map(([t,l])=>`• ${t}: ${l}`).join('\n')+`\nEstimativa: ${rf?'a partir de ':''}${brl(sum)}`;
- ok.textContent='';
-};
-form.addEventListener('change',calc);calc();
-try{obs.value=localStorage.getItem('df-obs')||''}catch(e){}
-obs.addEventListener('input',()=>{try{localStorage.setItem('df-obs',obs.value)}catch(e){}});
-const fullTxt=()=>pedido+(obs.value.trim()?`\nObservações: ${obs.value.trim()}`:'');
-$('wa').addEventListener('click',e=>{e.currentTarget.href='https://wa.me/5538999763471?text='+encodeURIComponent(fullTxt())});
-$('copy').addEventListener('click',async()=>{
- try{await navigator.clipboard.writeText(fullTxt());ok.textContent='Pedido copiado! Agora é só colar no WhatsApp.'}
- catch(e){ok.textContent='Não foi possível copiar automaticamente. Selecione o resumo ao lado e copie.'}
-});
-$('pix').addEventListener('click',async()=>{
- try{await navigator.clipboard.writeText('+5538999763471');$('pixok').textContent='Chave Pix copiada!'}
- catch(e){$('pixok').textContent='Copie manualmente: (38) 99976-3471'}
-});
-
-/* ---- docinhos e salgados: [nome, preço, unidade ('c' = cento, 'u' = unidade), categoria, ícone] ---- */
-const doces=[
- ['Brigadeiro',100,'c','Tradicionais','🍫'],['Beijinho',100,'c','Tradicionais','🥥'],['Casadinho',100,'c','Tradicionais','🍬'],
- ['Brigadeiro gourmet de ninho',120,'c','Gourmet','🥛'],['Brigadeiro gourmet de churros',120,'c','Gourmet','🥨'],['Brigadeiro gourmet de amendoim',120,'c','Gourmet','🥜'],
- ['Brigadeiro de café',120,'c','Gourmet','☕'],['Ninho',120,'c','Gourmet','🤍'],
- ['Ferrero Rocher',150,'c','Especiais','🌰'],['Ninho com Nutella',150,'c','Especiais','🍯'],['Trufas',200,'c','Especiais','💝'],
-];
-const salgados=[
- ['Coxinha de frango',80,'c','Fritos','🍗'],['Bolinha de queijo',80,'c','Fritos','🧀'],['Risole de presunto e queijo',80,'c','Fritos','🥟'],
- ['Risole de carne moída',80,'c','Fritos','🥟'],['Croquete de carne',80,'c','Fritos','🥖'],['Croquete de frango',80,'c','Fritos','🥖'],
- ['Croquete de calabresa',80,'c','Fritos','🥖'],['Enroladinho de salsicha',80,'c','Fritos','🌭'],['Espetinho de frango',80,'c','Fritos','🍢'],['Kibe',80,'c','Fritos','🧆'],
- ['Empada de frango',100,'c','Assados','🥧'],['Pastel assado de carne',100,'c','Assados','🥐'],
- ['Mini pizza',2.5,'u','Outros','🍕'],['Barquete',120,'c','Outros','🥗'],['Mini hambúrguer',3,'u','Outros','🍔'],
-];
-const all=[...doces,...salgados];
-const STEP={c:.5,u:10};
-const qtyTxt=(q,u)=>{
- if(u==='u')return `${q} un.`;
- const w=Math.floor(q),h=q%1?' e meio':'';
- return w===0?'meio cento':(w===1?'1 cento':`${w} centos`)+h;
-};
-let cart={};
-try{cart=JSON.parse(localStorage.getItem('dp-festa')||'{}')}catch(e){}
-const save=()=>{try{localStorage.setItem('dp-festa',JSON.stringify(cart))}catch(e){}};
-
-const card=it=>{const [n,p,u,c,ic]=it,q=cart[n]||0;
- return `<article class="card${q?' on':''}" data-n="${n}"><span class="cat">${c}</span><div class="ic" aria-hidden="true">${ic}</div><h3>${n}</h3>
- <div><span class="pr">${brl(p)}</span> <span class="un">${u==='c'?'o cento':'a unidade'}</span>${u==='c'?`<div class="meio">Meio cento: ${brl(p/2)}</div>`:''}</div>
- <div class="qty"><button type="button" data-d="-1" aria-label="Tirar ${n}"${q?'':' disabled'}>−</button><output>${q?qtyTxt(q,u):'—'}</output><button type="button" class="add" data-d="1" aria-label="Adicionar ${n}">+</button></div></article>`};
-
-const sections=[[doces,'doces','fdoces'],[salgados,'sal','fsal']];
-const filt={doces:'Todos',sal:'Todos'};
-const draw=(list,gid,fid)=>{
- const cats=['Todos',...new Set(list.map(i=>i[3]))];
- $(fid).innerHTML=cats.map(c=>`<button type="button" class="fchip" aria-pressed="${filt[gid]===c}" data-c="${c}">${c}<small>${c==='Todos'?list.length:list.filter(i=>i[3]===c).length}</small></button>`).join('');
- $(gid).innerHTML=list.filter(i=>filt[gid]==='Todos'||i[3]===filt[gid]).map(card).join('');
- $(gid).querySelectorAll('.card').forEach((c,i)=>c.style.animationDelay=(i%8)*45+'ms');
-};
-for(const [list,gid,fid] of sections){
- draw(list,gid,fid);
- $(fid).addEventListener('click',e=>{const b=e.target.closest('.fchip');if(!b)return;filt[gid]=b.dataset.c;draw(list,gid,fid)});
- $(gid).addEventListener('click',e=>{
-  const b=e.target.closest('.qty button');if(!b)return;
-  const el=b.closest('.card'),n=el.dataset.n,it=all.find(i=>i[0]===n),u=it[2];
-  const q=Math.max(0,(cart[n]||0)+ +b.dataset.d*STEP[u]);
-  if(q)cart[n]=q;else delete cart[n];
-  save();
-  el.classList.toggle('on',q>0);el.querySelector('output').textContent=q?qtyTxt(q,u):'—';
-  el.querySelector('[data-d="-1"]').disabled=!q;
-  el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');
-  if(+b.dataset.d>0)burstAt(b);
-  drawCart();
- });
-}
-
-const cartEl=$('cart'),cartList=$('cartlist'),cartSee=$('cartsee');
-const lines=()=>all.filter(i=>cart[i[0]]).map(([n,p,u])=>[n,qtyTxt(cart[n],u),cart[n]*p]);
-const drawCart=()=>{
- const l=lines(),sum=l.reduce((a,x)=>a+x[2],0);
- cartEl.classList.toggle('show',l.length>0);document.body.classList.toggle('has-cart',l.length>0);
- cartEl.inert=!l.length;
- $('cartcount').textContent=`${l.length} ${l.length===1?'item':'itens'} no pedido da festa`;
- $('carttotal').textContent=brl(sum);
- cartList.innerHTML=l.map(([n,q,s])=>`<li><span>${q} · ${n}</span><b>${brl(s)}</b></li>`).join('');
- if(!l.length){cartList.hidden=true;cartSee.setAttribute('aria-expanded','false');cartSee.textContent='Ver itens'}
-};
-cartSee.addEventListener('click',()=>{const open=cartList.hidden;cartList.hidden=!open;cartSee.setAttribute('aria-expanded',open);cartSee.textContent=open?'Fechar':'Ver itens'});
-$('cartclear').addEventListener('click',()=>{cart={};save();for(const s of sections)draw(...s);drawCart()});
-$('cartwa').addEventListener('click',e=>{
- const l=lines(),sum=l.reduce((a,x)=>a+x[2],0);
- const txt='Olá! Quero encomendar para a festa:\n'+l.map(([n,q,s])=>`• ${q} de ${n} — ${brl(s)}`).join('\n')+`\nTotal: ${brl(sum)}\nData da festa: `;
- e.currentTarget.href='https://wa.me/5538999763471?text='+encodeURIComponent(txt);
-});
-drawCart();
-
-/* ---- carrosséis de fotos (bolos, docinhos, salgados) ---- */
-document.querySelectorAll('.car').forEach((car,ci)=>{
- const track=car.querySelector('.track'),slides=[...track.children],dots=car.querySelector('.dots');
- dots.innerHTML=slides.map((_,i)=>`<button type="button" aria-label="Foto ${i+1} de ${slides.length}"></button>`).join('');
- const db=[...dots.children];
- const idx=()=>Math.round(track.scrollLeft/track.clientWidth);
- const go=i=>{i=(i+slides.length)%slides.length;track.scrollTo({left:i*track.clientWidth,behavior:reduce?'auto':'smooth'})};
- let count=null;
- if(car.classList.contains('mini')){count=document.createElement('span');count.className='count';count.setAttribute('aria-hidden','true');car.append(count)}
- const mark=()=>{const c=idx();db.forEach((b,i)=>b.setAttribute('aria-current',i===c));if(count)count.textContent=`${c+1} / ${slides.length}`};
- let raf;track.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(mark)},{passive:true});
- mark();
- let hold=0,visible=false;
- const pause=()=>{hold=Date.now()+9000};
- car.querySelector('.prev').addEventListener('click',()=>{pause();go(idx()-1)});
- car.querySelector('.next').addEventListener('click',()=>{pause();go(idx()+1)});
- dots.addEventListener('click',e=>{const i=db.indexOf(e.target.closest('button'));if(i>=0){pause();go(i)}});
- ['pointerdown','touchstart','wheel','focusin'].forEach(ev=>car.addEventListener(ev,pause,{passive:true}));
- track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();pause();go(idx()+1)}if(e.key==='ArrowLeft'){e.preventDefault();pause();go(idx()-1)}});
- // só passa sozinho quando está na tela, para não puxar fotos à toa
- if('IntersectionObserver' in window)new IntersectionObserver(es=>{visible=es[0].isIntersecting}).observe(car);else visible=true;
- if(!reduce)setTimeout(()=>setInterval(()=>{if(visible&&Date.now()>hold&&!document.hidden)go(idx()+1)},4500),ci*700);
-});
-/* ---- aparecer ao rolar ---- */
-if('IntersectionObserver' in window){
- const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
- document.querySelectorAll('.steps li,.summary,h2,.aviso,.sec-k').forEach(el=>{el.classList.add('reveal');io.observe(el)});
- // cartões de docinhos e salgados aparecem em sequência ao rolar
- if(!reduce){
-  const cio=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;const c=x.target;
-   c.style.transitionDelay=(+c.dataset.i%4)*90+'ms';c.classList.add('in');cio.unobserve(c);
-   c.addEventListener('transitionend',()=>{c.classList.remove('rv','in');c.style.transitionDelay=''},{once:true})}),{threshold:.15});
-  document.querySelectorAll('.cards').forEach(g=>[...g.children].forEach((c,i)=>{c.dataset.i=i;c.classList.add('rv');cio.observe(c)}));
- }
-}
-
-/* ---- barra de progresso de leitura ---- */
-{
- const bar=$('progress');let pr;
- const upd=()=>{const h=document.documentElement,max=h.scrollHeight-h.clientHeight;bar.style.transform=`scaleX(${max>0?h.scrollTop/max:0})`};
- addEventListener('scroll',()=>{cancelAnimationFrame(pr);pr=requestAnimationFrame(upd)},{passive:true});upd();
-}
-
-/* ---- confete ao enviar pelo WhatsApp ---- */
-['wa','cartwa'].forEach(id=>$(id).addEventListener('click',e=>burstAt(e.currentTarget)));
-}
-</script>
+<script src="js/site.js"></script>
 </body>
 </html>
