@@ -45,6 +45,8 @@ nav a.l:hover{color:var(--pinkd)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
 .hero p{font-size:18px;max-width:44ch;margin:18px 0 26px}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero .tagline{margin:14px 0 0;font:italic 500 22px/1.35 'Playfair Display',Georgia,serif;color:var(--brand)}
+.hero .wrap>div:first-child>:nth-child(7){animation-delay:.48s}
 .hero .jump-t{margin:0 0 10px;font-size:15px;font-weight:700;color:var(--soft)}
 .jump .btn{min-height:56px;font-size:18px;padding:0 24px}
 .jump .btn span{font-size:22px}
@@ -230,17 +232,17 @@ nav a.l[aria-current=page]{color:var(--brand);box-shadow:inset 0 -2px 0 var(--go
 .crumb{font-size:14px;color:var(--soft);margin:0 0 12px}.crumb a{color:var(--brand);font-weight:700;text-decoration:none}.crumb a:hover{text-decoration:underline}
 /* categorias na página inicial */
 .cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
-.cat{background:#fff;border-radius:24px;overflow:hidden;box-shadow:var(--shadow);text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
-.cat:hover{transform:translateY(-6px);box-shadow:0 26px 44px -22px rgba(43,36,32,.45)}
-.cat figure{margin:0;aspect-ratio:4/3;overflow:hidden}
-.cat img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
-.cat:hover img{transform:scale(1.06)}
-.cat div{padding:20px 22px 24px;display:flex;flex-direction:column;gap:6px;flex:1}
-.cat h3{font-size:26px}
-.cat p{margin:0;color:var(--soft);flex:1}
-.cat .from{font-weight:700;color:var(--brand)}
-.cat .go{margin-top:12px;font-weight:700;color:var(--brand);display:inline-flex;gap:8px;align-items:center}
-.cat .go::after{content:"→";transition:transform .25s}.cat:hover .go::after{transform:translateX(5px)}
+.cats>.cat{background:#fff;border-radius:24px;overflow:hidden;box-shadow:var(--shadow);text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.cats>.cat:hover{transform:translateY(-6px);box-shadow:0 26px 44px -22px rgba(43,36,32,.45)}
+.cats>.cat figure{margin:0;aspect-ratio:4/3;overflow:hidden}
+.cats>.cat img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.cats>.cat:hover img{transform:scale(1.06)}
+.cats>.cat div{padding:20px 22px 24px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cats>.cat h3{font-size:26px}
+.cats>.cat p{margin:0;color:var(--soft);flex:1}
+.cats>.cat .from{font-weight:700;color:var(--brand)}
+.cats>.cat .go{margin-top:12px;font-weight:700;color:var(--brand);display:inline-flex;gap:8px;align-items:center}
+.cats>.cat .go::after{content:"→";transition:transform .25s}.cats>.cat:hover .go::after{transform:translateX(5px)}
 /* "complete a festa" no fim das páginas */
 .more{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:8px}
 .more a{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 22px;text-decoration:none;font-weight:700;color:var(--ink);transition:border-color .2s,transform .2s}
@@ -248,3 +250,12 @@ nav a.l[aria-current=page]{color:var(--brand);box-shadow:inset 0 -2px 0 var(--go
 .more a span{font-family:'Playfair Display',Georgia,serif;font-size:22px;font-weight:600}
 .more a::after{content:"→";color:var(--brand);font-size:20px}.home-cats{background:var(--bg)}
 .more-sec{background:var(--bg)}
+/* topo da pagina inicial: largura toda, centralizado */
+.hero.wide{padding-block:clamp(56px,9vw,130px) clamp(64px,10vw,140px)}
+.hero.wide .wrap{display:block;max-width:1100px;text-align:center}
+.hero.wide h1{font-size:clamp(42px,7.4vw,96px);line-height:1.05}
+.hero.wide .kicker::after{content:"";width:28px;height:1px;background:currentColor}
+.hero.wide .tagline{font-size:clamp(21px,2.4vw,30px);max-width:none;margin-top:22px}
+.hero.wide p{max-width:56ch;margin-inline:auto}
+.hero.wide .cta,.hero.wide .facts{justify-content:center}
+@media(min-width:601px){.hero.wide .jump .btn{min-width:180px}}

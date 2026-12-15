@@ -186,7 +186,7 @@ document.querySelectorAll('.car').forEach((car,ci)=>{
 /* ================= APARECER AO ROLAR ================= */
 if('IntersectionObserver' in window){
  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
- document.querySelectorAll('.steps li,.summary,h2,.aviso,.sec-k,.cat,.more a').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+ document.querySelectorAll('.steps li,.summary,h2,.aviso,.sec-k,.cats>.cat,.more a').forEach(el=>{el.classList.add('reveal');io.observe(el)});
  // cartões de docinhos e salgados aparecem em sequência ao rolar
  if(!reduce){
   const cio=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;const c=x.target;
