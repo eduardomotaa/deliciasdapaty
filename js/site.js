@@ -64,6 +64,7 @@ if(form){
   form.querySelectorAll('.tp').forEach(el=>el.textContent=brl(+el.dataset.k*mp));
   const lines=[['Tamanho',`${kgTxt(k)} (${s})`],['Massa',mn],['Recheio',rn+(rf?' (com fruta: acréscimo a confirmar)':'')],['Topper',tn]];
   animTotal(sum,rf?'a partir de ':'');
+  if($('bartotal')){$('bartotal').textContent=brl(sum);$('barinfo').textContent=`${kgTxt(k)} · `+(rf?'+ valor da fruta':mn.replace('Massa de ',''))}
   resumo.innerHTML=lines.map(([t,l])=>`<li><b>${t}:</b> ${l}</li>`).join('');
   pedido='Olá! Quero encomendar um bolo:\n'+lines.map(([t,l])=>`• ${t}: ${l}`).join('\n')+`\nEstimativa: ${rf?'a partir de ':''}${brl(sum)}`;
   ok.textContent='';
@@ -72,7 +73,16 @@ if(form){
  try{obs.value=localStorage.getItem('df-obs')||''}catch(e){}
  obs.addEventListener('input',()=>{try{localStorage.setItem('df-obs',obs.value)}catch(e){}});
  const fullTxt=()=>pedido+(obs.value.trim()?`\nObservações: ${obs.value.trim()}`:'');
- $('wa').addEventListener('click',e=>{e.currentTarget.href=`https://wa.me/${WA}?text=`+encodeURIComponent(fullTxt());burstAt(e.currentTarget)});
+ const bar=$('bolobar');
+ // celular: a barra aparece enquanto a pessoa escolhe e some quando o resumo entra na tela
+ if(bar&&'IntersectionObserver' in window){
+  const vis={form:false,sum:false},summary=document.querySelector('.summary');
+  bar.inert=true;
+  const bio=new IntersectionObserver(es=>{es.forEach(x=>vis[x.target===form?'form':'sum']=x.isIntersecting);
+   const on=vis.form&&!vis.sum;bar.classList.toggle('show',on);bar.inert=!on;document.body.classList.toggle('has-bar',on)},{rootMargin:'0px 0px -90px 0px'});
+  bio.observe(form);bio.observe(summary);
+ }
+ ['wa','barwa'].forEach(id=>$(id)&&$(id).addEventListener('click',e=>{e.currentTarget.href=`https://wa.me/${WA}?text=`+encodeURIComponent(fullTxt());burstAt(e.currentTarget)}));
  $('copy').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(fullTxt());ok.textContent='Pedido copiado! Agora é só colar no WhatsApp.'}
   catch(e){ok.textContent='Não foi possível copiar automaticamente. Selecione o resumo ao lado e copie.'}
