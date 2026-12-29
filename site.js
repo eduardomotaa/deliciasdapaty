@@ -33,8 +33,8 @@ const form=$('form');
 if(form){
  const massas=[['Massa branca',70],['Massa de chocolate',75]];
  const tamanhos=[[1,'8 a 10 fatias'],[1.5,'12 a 15 fatias'],[2,'16 a 20 fatias'],[2.5,'20 a 25 fatias'],[3,'25 a 30 fatias']];
- // [nome, leva fruta?]
- const recheios=[['Ninho com Nutella',0],['Ninho trufado',0],['Beijinho trufado',0],['Brigadeiro',0],['Brigadeiro branco',0],['Prestígio',0],
+ // [nome, extra?] 1 = leva fruta, 2 = leva Nutella (consultar preço)
+ const recheios=[['Ninho com Nutella',2],['Ninho trufado',0],['Beijinho trufado',0],['Brigadeiro',0],['Brigadeiro branco',0],['Prestígio',0],
   ['Quatro leites com abacaxi',1],['Leite Ninho com morango',1],['Abacaxi com coco',1],['Ameixa',1]];
  const toppers=[['Sem topper',0],['Topper simples',15],['Topo 3D',25]];
  const opt=(name,i,label,checked)=>`<label><input type="radio" name="${name}" value="${i}"${checked?' checked':''}><span>${label}</span></label>`;
@@ -42,7 +42,7 @@ if(form){
  form.innerHTML=
   fs('1. Massa',massas.map(([n,p],i)=>opt('massa',i,`${n} · ${brl(p)}/kg`,i===0)).join(''))+
   fs('2. Tamanho',tamanhos.map(([k,s],i)=>opt('tam',i,`<b>${kgTxt(k)}</b>&nbsp;· ${s}<small class="tp" data-k="${k}"></small>`,i===0)).join(''))+
-  fs('3. Recheio',recheios.map(([n,f],i)=>opt('rec',i,n+(f?' *':''),i===0)).join(''),'* Recheios com fruta têm acréscimo no valor. Consultar disponibilidade das frutas.')+
+  fs('3. Recheio',recheios.map(([n,f],i)=>opt('rec',i,n+(f===1?' *':f===2?' **':''),i===0)).join(''),'* Recheios com fruta têm acréscimo no valor. Consultar disponibilidade das frutas.<br>** Recheios com Nutella têm acréscimo no valor. Consultar preço.')+
   fs('4. Topper',toppers.map(([n,p],i)=>opt('top',i,n+(p?` · +${brl(p)}`:''),i===0)).join(''),'Enfeite personalizado que vai em cima do bolo, feito de acordo com o modelo escolhido.');
  const total=$('total'),resumo=$('resumo'),obs=$('obs'),ok=$('ok');
  // valor do bolo "contando" até o novo número
@@ -62,8 +62,9 @@ if(form){
   const [rn,rf]=recheios[+form.elements.rec.value],[tn,tp]=toppers[+form.elements.top.value];
   const sum=k*mp+tp;
   form.querySelectorAll('.tp').forEach(el=>el.textContent=brl(+el.dataset.k*mp));
-  const lines=[['Tamanho',`${kgTxt(k)} (${s})`],['Massa',mn],['Recheio',rn+(rf?' (com fruta: acréscimo a confirmar)':'')],['Topper',tn]];
+  const lines=[['Tamanho',`${kgTxt(k)} (${s})`],['Massa',mn],['Recheio',rn+(rf===1?' (com fruta: acréscimo a confirmar)':rf===2?' (com Nutella: consultar preço)':'')],['Topper',tn]];
   animTotal(sum,rf?'a partir de ':'');
+  if($('bartotal')){$('bartotal').textContent=brl(sum);$('barinfo').textContent=`${kgTxt(k)} · `+(rf===1?'+ valor da fruta':rf===2?'+ valor da Nutella':mn.replace('Massa de ',''))}
   resumo.innerHTML=lines.map(([t,l])=>`<li><b>${t}:</b> ${l}</li>`).join('');
   pedido='Olá! Quero encomendar um bolo:\n'+lines.map(([t,l])=>`• ${t}: ${l}`).join('\n')+`\nEstimativa: ${rf?'a partir de ':''}${brl(sum)}`;
   ok.textContent='';
@@ -72,7 +73,16 @@ if(form){
  try{obs.value=localStorage.getItem('df-obs')||''}catch(e){}
  obs.addEventListener('input',()=>{try{localStorage.setItem('df-obs',obs.value)}catch(e){}});
  const fullTxt=()=>pedido+(obs.value.trim()?`\nObservações: ${obs.value.trim()}`:'');
- $('wa').addEventListener('click',e=>{e.currentTarget.href=`https://wa.me/${WA}?text=`+encodeURIComponent(fullTxt());burstAt(e.currentTarget)});
+ const bar=$('bolobar');
+ // celular: a barra aparece enquanto a pessoa escolhe e some quando o resumo entra na tela
+ if(bar&&'IntersectionObserver' in window){
+  const vis={form:false,sum:false},summary=document.querySelector('.summary');
+  bar.inert=true;
+  const bio=new IntersectionObserver(es=>{es.forEach(x=>vis[x.target===form?'form':'sum']=x.isIntersecting);
+   const on=vis.form&&!vis.sum;bar.classList.toggle('show',on);bar.inert=!on;document.body.classList.toggle('has-bar',on)},{rootMargin:'0px 0px -90px 0px'});
+  bio.observe(form);bio.observe(summary);
+ }
+ ['wa','barwa'].forEach(id=>$(id)&&$(id).addEventListener('click',e=>{e.currentTarget.href=`https://wa.me/${WA}?text=`+encodeURIComponent(fullTxt());burstAt(e.currentTarget)}));
  $('copy').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(fullTxt());ok.textContent='Pedido copiado! Agora é só colar no WhatsApp.'}
   catch(e){ok.textContent='Não foi possível copiar automaticamente. Selecione o resumo ao lado e copie.'}
@@ -186,7 +196,7 @@ document.querySelectorAll('.car').forEach((car,ci)=>{
 /* ================= APARECER AO ROLAR ================= */
 if('IntersectionObserver' in window){
  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
- document.querySelectorAll('.steps li,.summary,h2,.aviso,.sec-k,.cat,.more a').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+ document.querySelectorAll('.steps li,.summary,h2,.aviso,.sec-k,.cats>.cat,.more a').forEach(el=>{el.classList.add('reveal');io.observe(el)});
  // cartões de docinhos e salgados aparecem em sequência ao rolar
  if(!reduce){
   const cio=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;const c=x.target;
